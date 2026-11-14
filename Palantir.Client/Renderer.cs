@@ -164,12 +164,14 @@ public sealed class Renderer(
 
             if (config.DrawDebugInfo)
             {
-                var suffix = marker.Local ? " (L)" : "";
+                var suffix = marker.Local ? Localization.Text(" (L)", "（本地）") : "";
 
                 draw.AddText(
                     position + new Vector3(0, -1.4f, 0),
                     Pack(new Vector4(1f, 1f, 1f, alpha)),
-                    $"{marker.Id}\nTerritoryType {marker.Territory}\nX {marker.X}\nY {marker.Y}\nZ {marker.Z}\nIntegrity: {marker.Confirmations}{suffix}",
+                    Localization.Format("{0}\nTerritoryType {1}\nX {2}\nY {3}\nZ {4}\nIntegrity: {5}{6}",
+                        "{0}\n区域 ID：{1}\nX {2}\nY {3}\nZ {4}\n确认次数：{5}{6}",
+                        marker.Id, marker.Territory, marker.X, marker.Y, marker.Z, marker.Confirmations, suffix),
                     1f);
             }
         }
@@ -209,22 +211,22 @@ public sealed class Renderer(
         }
     }
 
-    private (RenderCategory Category, bool Enabled, bool Label, string Name) Settings(CofferKind kind) =>
+    private (RenderCategory Category, bool Enabled, bool Label) Settings(CofferKind kind) =>
         kind switch
         {
-            CofferKind.Bronze => (config.BronzeCoffers, config.BronzeCoffers.Enabled, config.BronzeCoffers.Label, "Bronze Coffer"),
-            CofferKind.Silver => (config.SilverCoffers, config.SilverCoffers.Enabled, config.SilverCoffers.Label, "Silver Coffer"),
-            CofferKind.Gold => (config.GoldCoffers, config.GoldCoffers.Enabled, config.GoldCoffers.Label, "Gold Coffer"),
-            _ => (config.Traps, config.MimicCoffers, config.MimicLabel, "Mimic"),
+            CofferKind.Bronze => (config.BronzeCoffers, config.BronzeCoffers.Enabled, config.BronzeCoffers.Label),
+            CofferKind.Silver => (config.SilverCoffers, config.SilverCoffers.Enabled, config.SilverCoffers.Label),
+            CofferKind.Gold => (config.GoldCoffers, config.GoldCoffers.Enabled, config.GoldCoffers.Label),
+            _ => (config.Traps, config.MimicCoffers, config.MimicLabel),
         };
 
-    private (RenderCategory Category, bool Enabled, bool Label, string Name) Settings(LandmarkKind kind) =>
+    private (RenderCategory Category, bool Enabled, bool Label) Settings(LandmarkKind kind) =>
         kind switch
         {
-            LandmarkKind.Passage => (config.Passage, config.Passage.Enabled, config.Passage.Label, "Passage"),
-            LandmarkKind.Return => (config.Return, config.Return.Enabled, config.Return.Label, "Return"),
-            LandmarkKind.Votife => (config.Votife, config.Votife.Enabled, config.Votife.Label, "Candelabra"),
-            _ => (config.Passage, false, false, "???")
+            LandmarkKind.Passage => (config.Passage, config.Passage.Enabled, config.Passage.Label),
+            LandmarkKind.Return => (config.Return, config.Return.Enabled, config.Return.Label),
+            LandmarkKind.Votife => (config.Votife, config.Votife.Enabled, config.Votife.Label),
+            _ => (config.Passage, false, false)
         };
 
     private (MobCategory Category, bool Enabled, bool Label) Settings(AggroType type)
@@ -240,7 +242,7 @@ public sealed class Renderer(
     {
         foreach (var coffer in dungeon.Coffers)
         {
-            var (category, enabled, _, _) = Settings(coffer.Kind);
+            var (category, enabled, _) = Settings(coffer.Kind);
             if (!enabled)
                 continue;
 
@@ -254,7 +256,7 @@ public sealed class Renderer(
     {
         foreach (var landmark in dungeon.Landmarks)
         {
-            var (category, enabled, _, _) = Settings(landmark.Kind);
+            var (category, enabled, _) = Settings(landmark.Kind);
             if (!enabled)
                 continue;
 
@@ -425,29 +427,31 @@ public sealed class Renderer(
 
         foreach (var coffer in dungeon.Coffers)
         {
-            var (category, enabled, label, name) = Settings(coffer.Kind);
+            var (category, enabled, label) = Settings(coffer.Kind);
             if (!enabled || !label)
                 continue;
 
             if (Fade(eye, coffer.Position, category.Distance) is { } alpha)
-                Label(coffer.Position, name, alpha);
+                Label(coffer.Position, Localization.CofferName(coffer.Kind), alpha);
         }
 
         if (config.Hoards is { Enabled: true, Label: true })
         {
             foreach (var hoard in dungeon.Hoards)
                 if (Fade(eye, hoard, config.Hoards.Distance) is { } alpha)
-                    Label(hoard, "Accursed Hoard", alpha);
+                    Label(hoard, Localization.Hoard, alpha);
         }
 
         foreach (var landmark in dungeon.Landmarks)
         {
-            var (category, enabled, label, name) = Settings(landmark.Kind);
+            var (category, enabled, label) = Settings(landmark.Kind);
             if (!enabled || !label)
                 continue;
 
             if (Fade(eye, landmark.position, category.Distance) is { } alpha)
-                Label(landmark.position, name, alpha);
+                Label(landmark.position, string.IsNullOrEmpty(landmark.Name)
+                    ? Localization.LandmarkName(landmark.Kind)
+                    : landmark.Name, alpha);
         }
 
         foreach (var mob in dungeon.Mobs)

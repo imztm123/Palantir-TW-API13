@@ -4,16 +4,16 @@ internal static class DungeonObjects
 {
     // trap vfx/glyphs, which only exist while a Pomander of Sight is up. first four spawn everywhere;
     // the others are that particular deep dungeon's transformation trap
-    public static readonly Dictionary<uint, string> TrapVfx = new()
+    public static readonly Dictionary<uint, (string English, string Chinese)> TrapVfx = new()
     {
-        { 2007182, "Landmine" },
-        { 2007183, "Luring Trap" },
-        { 2007184, "Enfeebling Trap" },
-        { 2007185, "Impeding Trap" },
-        { 2007186, "Toading Trap" }, // PotD
-        { 2009504, "Odder Trap" },   // HoH
-        { 2013284, "Owlet Trap" },   // EO
-        { 2014939, "Fae Trap" },     // PT
+        { 2007182, ("Landmine", "地雷") },
+        { 2007183, ("Luring Trap", "诱饵陷阱") },
+        { 2007184, ("Enfeebling Trap", "弱化陷阱") },
+        { 2007185, ("Impeding Trap", "妨碍陷阱") },
+        { 2007186, ("Toading Trap", "蛙变陷阱") }, // PotD
+        { 2009504, ("Odder Trap", "獭獭陷阱") },   // HoH
+        { 2013284, ("Owlet Trap", "猫头小鹰陷阱") }, // EO
+        { 2014939, ("Fae Trap", "妖灵陷阱") },     // PT
     };
 
     // accursed hoard

@@ -15,7 +15,7 @@ public enum CofferKind { Bronze, Silver, Gold, Mimic }
 public enum LandmarkKind { Passage, Return, Votife }
 
 public readonly record struct LiveCoffer(Vector3 Position, CofferKind Kind);
-public readonly record struct Landmarks(Vector3 position, LandmarkKind Kind);
+public readonly record struct Landmarks(Vector3 position, LandmarkKind Kind, string? Name);
 public readonly record struct LiveMobs(Vector3 position, uint baseId, uint BnpcId, float hitbox, float rotation, uint entityId, bool inCombat, string name);
 
 public readonly record struct FloorMap(

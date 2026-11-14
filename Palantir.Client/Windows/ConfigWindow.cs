@@ -11,6 +11,7 @@ using Dalamud.Interface.Utility.Table;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
 using Palantir.Common;
+using static Palantir.Localization;
 
 namespace Palantir.Windows;
 
@@ -30,18 +31,27 @@ public sealed class ConfigWindow : Window
     private static readonly JsonSerializerOptions Json =
         new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    private static readonly (string Label, byte? Type)[] TypeFilters =
+    private static readonly (string English, string Chinese, byte? Type)[] TypeFilters =
     [
-        ("Everything", null),
-        ("Traps only", MarkerType.Trap),
-        ("Accursed Hoard only", MarkerType.Hoard),
+        ("Everything", "所有标记", null),
+        ("Traps only", "仅陷阱", MarkerType.Trap),
+        ("Accursed Hoard only", "仅埋藏的宝藏", MarkerType.Hoard),
     ];
 
     private static readonly string[] Groups =
         [.. Enum.GetValues<ETerritoryType>().Select(t => t.ToString().Split('_')[0]).Distinct()];
 
-    private const string DistanceHelp =
-        "How far from you markers are drawn. Large values cost frame time.";
+    private static string DistanceHelp => Text("How far from you markers are drawn. Large values cost frame time.",
+        "只显示此距离内的标记。距离越大，绘制开销越高。");
+
+    private static string OnColumn => Text("On", "启用");
+    private static string LabelColumn => Text("Label", "名称");
+    private static string ColourColumn => Text("Colour", "颜色");
+    private static string FillColumn => Text("Fill", "填充");
+    private static string IntegrityColumn => Text("Integrity", "确认次数");
+    private static string DistanceColumn => Text("Render Distance", "显示距离");
+    private static string ModeColumn => Text("Mode", "绘制模式");
+    private static string VfxColumn => Text("VFX Type", "特效样式");
 
     private static readonly RenderMode[] RenderModes = Enum.GetValues<RenderMode>();
     private static readonly VfxType[] VfxTypes = Enum.GetValues<VfxType>();
@@ -64,7 +74,7 @@ public sealed class ConfigWindow : Window
         ITextureProvider texture,
         Storage storage,
         DeepDungeon dungeon)
-        : base("Palantir Settings##config", ImGuiWindowFlags.NoResize)
+        : base(Text("Palantir Settings##config", "Palantir 设置###Palantir Settings##config"), ImGuiWindowFlags.NoResize)
     {
         _config = config;
         _network = network;
@@ -95,27 +105,28 @@ public sealed class ConfigWindow : Window
 
     private void DrawRendering()
     {
-        using var tab = ImRaii.TabItem("Rendering");
+        using var tab = ImRaii.TabItem(Text("Rendering", "标记显示###Rendering"));
         if (!tab.Success)
             return;
 
-        using (var markers = ImRaii.Header("Traps / Accursed Hoard", ImGuiTreeNodeFlags.DefaultOpen))
+        using (var markers = ImRaii.Header(Text("Traps / Accursed Hoard", "陷阱与埋藏的宝藏###Traps / Accursed Hoard"),
+                   ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (markers.Success)
                 DrawMarkerSection();
         }
 
-        using (var coffers = ImRaii.Header("Treasure Coffers", ImGuiTreeNodeFlags.None))
+        using (var coffers = ImRaii.Header(Text("Treasure Coffers", "宝箱###Treasure Coffers"), ImGuiTreeNodeFlags.None))
         {
             if (coffers.Success)
                 DrawCofferSection();
         }
-        using (var landmarks = ImRaii.Header("Landmarks", ImGuiTreeNodeFlags.None))
+        using (var landmarks = ImRaii.Header(Text("Landmarks", "地标###Landmarks"), ImGuiTreeNodeFlags.None))
         {
             if (landmarks.Success)
                 DrawLandMarkSection();
         }
-        using (var mobs = ImRaii.Header("Mob Aggro", ImGuiTreeNodeFlags.None))
+        using (var mobs = ImRaii.Header(Text("Mob Aggro", "怪物警戒范围###Mob Aggro"), ImGuiTreeNodeFlags.None))
         {
             if (mobs.Success)
                 DrawMobSelection();
@@ -125,41 +136,45 @@ public sealed class ConfigWindow : Window
         ImGui.Separator();
         ImGui.Spacing();
 
-        Check("Draw Additional Debug Information", _config.DrawDebugInfo, v => _config.DrawDebugInfo = v);
+        Check(Text("Draw Additional Debug Information", "在标记下显示调试信息"), _config.DrawDebugInfo,
+            v => _config.DrawDebugInfo = v);
 
-        ImGuiComponents.HelpMarker(
+        ImGuiComponents.HelpMarker(Text(
             "Draws verbose debug information below trap markers etc. Used to report obviously fake " +
-            "or incorrect trap submissions to the server administrator for investigation.");
+            "or incorrect trap submissions to the server administrator for investigation.",
+            "在陷阱等标记下显示详细数据，方便向服务器管理员报告误报。"));
     }
 
     private void DrawMarkerSection()
     {
+        var markerColumn = Text("Marker", "标记");
         using (var table = ImRaii.Table("##markers", 8, ImGuiTableFlags.SizingFixedFit))
         {
             if (table.Success)
             {
-                ImGui.TableSetupColumn("Marker", ImGuiTableColumnFlags.WidthFixed, NameWidth);
-                ImGui.TableSetupColumn("On", ImGuiTableColumnFlags.WidthFixed, Fit("On"));
-                ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthFixed, Fit("Label"));
-                ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, Fit("Colour"));
-                ImGui.TableSetupColumn("Fill", ImGuiTableColumnFlags.WidthFixed, Fit("Fill", icon: true));
-                ImGui.TableSetupColumn("Integrity", ImGuiTableColumnFlags.WidthFixed,
-                    Math.Max(Fit("Integrity", icon: true), 100 * ImGuiHelpers.GlobalScale));
+                ImGui.TableSetupColumn(markerColumn, ImGuiTableColumnFlags.WidthFixed, NameWidth);
+                ImGui.TableSetupColumn(OnColumn, ImGuiTableColumnFlags.WidthFixed, Fit(OnColumn));
+                ImGui.TableSetupColumn(LabelColumn, ImGuiTableColumnFlags.WidthFixed, Fit(LabelColumn));
+                ImGui.TableSetupColumn(ColourColumn, ImGuiTableColumnFlags.WidthFixed, Fit(ColourColumn));
+                ImGui.TableSetupColumn(FillColumn, ImGuiTableColumnFlags.WidthFixed, Fit(FillColumn, icon: true));
+                ImGui.TableSetupColumn(IntegrityColumn, ImGuiTableColumnFlags.WidthFixed,
+                    Math.Max(Fit(IntegrityColumn, icon: true), 100 * ImGuiHelpers.GlobalScale));
 
-                ImGui.TableSetupColumn("Render Distance", ImGuiTableColumnFlags.WidthStretch);
-                ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed,
-                    Math.Max(Fit("Mode", icon: true), 90 * ImGuiHelpers.GlobalScale));
+                ImGui.TableSetupColumn(DistanceColumn, ImGuiTableColumnFlags.WidthStretch);
+                ImGui.TableSetupColumn(ModeColumn, ImGuiTableColumnFlags.WidthFixed,
+                    Math.Max(Fit(ModeColumn, icon: true), 90 * ImGuiHelpers.GlobalScale));
 
                 ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
-                Header("Marker");
-                Header("On");
-                Header("Label");
-                Header("Colour");
-                Header("Fill",
+                Header(markerColumn);
+                Header(OnColumn);
+                Header(LabelColumn);
+                Header(ColourColumn);
+                Header(FillColumn, Text(
                     "Fills the marker with a faded version of its colour. Off leaves the outer ring " +
                     "only, so you can still see the ground underneath.\n\n" +
-                    "DirectX render mode only. VFX omens are the game's own filled effects.");
-                Header("Integrity",
+                    "DirectX render mode only. VFX omens are the game's own filled effects.",
+                    "用半透明颜色填充标记。关闭后只显示外圈，方便看清地面。\n\n仅适用于 DirectX。VFX 使用游戏内自带填充的特效。"));
+                Header(IntegrityColumn, Text(
                     "How many players have to confirm the same spot before Palantir shows it to you.\n\n" +
                     "Traps and hoards you find yourself always show up, however low the number.\n\n" +
                     "0 shows everything, even a spot only one person has ever reported, mistakes " +
@@ -167,17 +182,22 @@ public sealed class ConfigWindow : Window
                     "and rarely discovered ones may never show up at all.\n\n" +
                     "Recommended: 4 for traps, 2 for the Accursed Hoard. Traps are in nearly every " +
                     "room, so they reach 4 confirmations quickly. There is only one potential hoard per floor, so these " +
-                    "accumulate confirmations much less quickly.");
-                Header("Render Distance", DistanceHelp);
-                Header("Mode",
+                    "accumulate confirmations much less quickly.",
+                    "同一位置达到此确认次数后才会显示。自己发现的陷阱和宝藏始终显示。\n\n" +
+                    "设为 0 会显示所有记录，包括仅有一次确认的标记。数值越高，标记通常越可靠，但罕见标记可能一直达不到门槛。\n\n" +
+                    "建议陷阱设为 4，埋藏的宝藏设为 2；每层最多只有一处宝藏，累积确认较慢。"));
+                Header(DistanceColumn, DistanceHelp);
+                Header(ModeColumn, Text(
                     "DirectX is the default. Markers are drawn over the game, so they stay visible " +
                     "through walls, enemies and other players.\n\n" +
                     "VFX uses the game's own omen effects. They look native and sit on the ground, but " +
                     "anything in front of them hides them, and they are easy to mistake for an enemy's " +
-                    "attack telegraph.");
+                    "attack telegraph.",
+                    "DirectX（默认）：在游戏画面上叠加标记，墙壁、怪物和玩家不会遮挡。\n\n" +
+                    "VFX：使用贴在地面上的游戏特效，可能被遮挡，也容易与敌方攻击范围混淆。"));
 
-                DrawRow("Traps", _config.Traps, crowdSourced: true);
-                DrawRow("Accursed Hoard", _config.Hoards, crowdSourced: true);
+                DrawRow(Text("Traps", "陷阱"), _config.Traps, crowdSourced: true);
+                DrawRow(Hoard, _config.Hoards, crowdSourced: true);
             }
         }
 
@@ -209,7 +229,8 @@ public sealed class ConfigWindow : Window
                 Check("##fill", category.Fill, v => category.Fill = v);
 
             if (category.Mode != RenderMode.DirectX && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                ImGui.SetTooltip("Only applies to the DirectX render mode. VFX omens are the game's own filled effects.");
+                ImGui.SetTooltip(Text("Only applies to the DirectX render mode. VFX omens are the game's own filled effects.",
+                    "仅适用于 DirectX。VFX 使用游戏内自带填充的特效。"));
 
             ImGui.TableNextColumn();
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
@@ -263,7 +284,7 @@ public sealed class ConfigWindow : Window
 
         ImGui.TableNextColumn();
         using var customDisabled = ImRaii.Disabled(category.Mode == RenderMode.DirectX);
-        EnumCombo("##Type", category.Type, VfxTypes, v => category.Type = v);
+        EnumCombo("##Type", category.Type, VfxTypes, v => category.Type = v, VfxName);
     }
     private void DrawMergeToggle()
     {
@@ -272,24 +293,28 @@ public sealed class ConfigWindow : Window
 
         var blocker = (traps.Enabled, hoards.Enabled) switch
         {
-            (false, _) or (_, false) => "Enable both traps and the Accursed Hoard to merge them.",
+            (false, _) or (_, false) => Text("Enable both traps and the Accursed Hoard to merge them.",
+                "同时启用陷阱和埋藏的宝藏后才能合并。"),
             _ when traps.Mode != RenderMode.DirectX || hoards.Mode != RenderMode.DirectX =>
-                "Both categories must use the DirectX render mode. VFX omens are separate game " +
-                "objects and cannot be blended into one marker.",
-            _ when !traps.Fill => "Traps must be filled to merge. The merged marker uses the trap " +
-                                  "colour as its body and the hoard colour as its outline.",
+                Text("Both categories must use the DirectX render mode. VFX omens are separate game " +
+                     "objects and cannot be blended into one marker.", "两类标记都必须使用 DirectX。VFX 特效无法合并。"),
+            _ when !traps.Fill => Text("Traps must be filled to merge. The merged marker uses the trap " +
+                "colour as its body and the hoard colour as its outline.",
+                "请先启用陷阱的填充。合并后的标记以内圈表示陷阱颜色，外圈表示宝藏颜色。"),
             _ => null,
         };
 
         using (ImRaii.Disabled(blocker is not null))
-            Check("Merge Trap / Accursed Hoard Markers", _config.MergeTrapHoard, v => _config.MergeTrapHoard = v);
+            Check(Text("Merge Trap / Accursed Hoard Markers", "合并重叠的陷阱与宝藏标记"), _config.MergeTrapHoard,
+                v => _config.MergeTrapHoard = v);
 
         if (blocker is not null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(blocker);
         else
-            ImGuiComponents.HelpMarker(
+            ImGuiComponents.HelpMarker(Text(
                 "A trap and a hoard can share the same spot. Rather than draw two rings fighting " +
-                "over the same ground, draw one with the trap's body colour and the hoard's outline.");
+                "over the same ground, draw one with the trap's body colour and the hoard's outline.",
+                "陷阱与宝藏在同一位置时，只画一个标记：填充用陷阱的颜色，外圈用宝藏的颜色。"));
     }
 
     private void DrawCofferSection()
@@ -298,22 +323,17 @@ public sealed class ConfigWindow : Window
         if (!table.Success)
             return;
 
-        ImGui.TableSetupColumn("Coffer", ImGuiTableColumnFlags.WidthFixed, NameWidth);
-        ImGui.TableSetupColumn("On", ImGuiTableColumnFlags.WidthFixed, Fit("On"));
-        ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthFixed, Fit("Label"));
-        ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, Fit("Colour"));
-        ImGui.TableSetupColumn("Render Distance", ImGuiTableColumnFlags.WidthStretch);
+        var cofferColumn = Text("Coffer", "宝箱");
+        ImGui.TableSetupColumn(cofferColumn, ImGuiTableColumnFlags.WidthFixed, NameWidth);
+        SetupCommonColumns();
 
         ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
-        Header("Coffer");
-        Header("On");
-        Header("Label");
-        Header("Colour");
-        Header("Render Distance", DistanceHelp);
+        Header(cofferColumn);
+        DrawCommonHeaders();
 
-        DrawRow("Bronze", _config.BronzeCoffers, crowdSourced: false, GameIcon.ChestBronze);
-        DrawRow("Silver", _config.SilverCoffers, crowdSourced: false, GameIcon.ChestSilver);
-        DrawRow("Gold", _config.GoldCoffers, crowdSourced: false, GameIcon.ChestGold);
+        DrawRow(CofferName(CofferKind.Bronze), _config.BronzeCoffers, crowdSourced: false, GameIcon.ChestBronze);
+        DrawRow(CofferName(CofferKind.Silver), _config.SilverCoffers, crowdSourced: false, GameIcon.ChestSilver);
+        DrawRow(CofferName(CofferKind.Gold), _config.GoldCoffers, crowdSourced: false, GameIcon.ChestGold);
         DrawMimicRow();
     }
 
@@ -321,11 +341,11 @@ public sealed class ConfigWindow : Window
     {
         using var _ = ImRaii.PushId("Mimic");
 
-        NameCell("Mimic",
-            "Only can be detected as bronze chest in\n" +
-            "POTD: <= Floor 49" +
-            "HoH/EO/PT: <= Floor 29 " +
-            "the trap colour and distance above, and always drawn in DirectX mode.",
+        NameCell(CofferName(CofferKind.Mimic), Text(
+            "Only detects mimics disguised as bronze coffers: up to floor 49 in Palace of the Dead, " +
+            "and up to floor 29 in other deep dungeons. Uses the trap colour and draw distance, in DirectX mode.",
+            "只标记伪装成铜宝箱的拟态怪：死者宫殿第 49 层及以下，其余深层迷宫第 29 层及以下。" +
+            "使用陷阱的颜色和显示距离，固定以 DirectX 绘制。"),
             GameIcon.ChestBronze);
 
         ImGui.TableNextColumn();
@@ -340,7 +360,7 @@ public sealed class ConfigWindow : Window
 
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextDisabled("uses display settings of traps");
+        ImGui.TextDisabled(Text("Uses trap display settings", "沿用陷阱的显示设置"));
     }
     private void DrawMobSelection()
     {
@@ -348,37 +368,30 @@ public sealed class ConfigWindow : Window
         if (!table.Success)
             return;
 
-        ImGui.TableSetupColumn("Type", ImGuiTableColumnFlags.WidthFixed, NameWidth);
-        ImGui.TableSetupColumn("On", ImGuiTableColumnFlags.WidthFixed, Fit("On"));
-        ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthFixed, Fit("Label"));
-        ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, Fit("Colour"));
-        ImGui.TableSetupColumn("Render Distance", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed, Math.Max(Fit("Mode", icon: true), 90 * ImGuiHelpers.GlobalScale));
-        ImGui.TableSetupColumn("Type", ImGuiTableColumnFlags.WidthFixed, Math.Max(Fit("Vfx Type", icon: true), 90 * ImGuiHelpers.GlobalScale));
+        var typeColumn = Text("Type", "警戒类型");
+        ImGui.TableSetupColumn(typeColumn, ImGuiTableColumnFlags.WidthFixed, NameWidth);
+        SetupCommonColumns();
+        ImGui.TableSetupColumn(ModeColumn, ImGuiTableColumnFlags.WidthFixed, Math.Max(Fit(ModeColumn, icon: true), 90 * ImGuiHelpers.GlobalScale));
+        ImGui.TableSetupColumn(VfxColumn, ImGuiTableColumnFlags.WidthFixed, Math.Max(Fit(VfxColumn, icon: true), 90 * ImGuiHelpers.GlobalScale));
         
 
         ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
-        Header("Type");
-        Header("On");
-        Header("Label");
-        Header("Colour");
-        Header("Render Distance", DistanceHelp);
-        Header("Mode",
-               "DirectX is the default, will show the kind of agro around that mob\n" +
-               "Patrol mobs will use both the facing arrow, and the aggro type that it is if enabled.\n\n" +
-               "VFX uses the game's own omen effects. They look more native and sit to the ground, but " +
-               "anything in front of them hids them. Easy to mistake for an enemies attack telegraph.");
-        Header("Vfx Type",
-               "Which type of vfx would you like to see (when mode is VFX)\n" +
-               "Pulse is default, offers a standard color but can easily see the pulse\n" +
-               "Light_Pulse is a different variation of it, has a ring that floats above it slightly and the pulse is also less noticible\n" +
-               "Static is just a pure circle\n" +
-               "Unfort, there is no options for fan pulse due to there being no static fan pulse");
+        Header(typeColumn);
+        DrawCommonHeaders();
+        Header(ModeColumn, Text(
+            "DirectX overlays aggro ranges. Patrols can show both a facing arrow and their aggro range.\n\n" +
+            "VFX uses the game's own ground effects, which can be obscured and mistaken for enemy attack telegraphs.",
+            "DirectX（默认）：在画面上叠加警戒范围。可以同时显示巡逻怪物的朝向箭头和警戒范围。\n\n" +
+            "VFX：使用贴在地面上的游戏特效，可能被遮挡，也容易与敌方攻击范围混淆。"));
+        Header(VfxColumn, Text(
+            "Applies to circular VFX only. Pulse is the default. Soft pulse has a raised ring and a gentler pulse. " +
+            "Static is a plain circle.",
+            "只用于圆形 VFX 特效。脉冲（默认）的闪动较明显；柔和脉冲带有略高于地面的外圈；静态只显示圆圈。"));
 
-        DrawRow("Sight", _config.SightMobs, true, false, 240201);
-        DrawRow("Proximity", _config.ProximityMobs, true, true, 240212);
-        DrawRow("Sound", _config.SoundMobs, true, true, 230426);
-        DrawRow("Patrol", _config.PatrolMobs, false, false, 240213);
+        DrawRow(Text("Sight", "视觉警戒"), _config.SightMobs, true, false, 240201);
+        DrawRow(Text("Proximity", "接近警戒"), _config.ProximityMobs, true, true, 240212);
+        DrawRow(Text("Sound", "听觉警戒"), _config.SoundMobs, true, true, 230426);
+        DrawRow(Text("Patrol", "巡逻怪物"), _config.PatrolMobs, false, false, 240213);
     }
     private void DrawLandMarkSection()
     {
@@ -386,22 +399,33 @@ public sealed class ConfigWindow : Window
         if (!table.Success)
             return;
 
-        ImGui.TableSetupColumn("Landmark", ImGuiTableColumnFlags.WidthFixed, NameWidth);
-        ImGui.TableSetupColumn("On", ImGuiTableColumnFlags.WidthFixed, Fit("On"));
-        ImGui.TableSetupColumn("Label", ImGuiTableColumnFlags.WidthFixed, Fit("Label"));
-        ImGui.TableSetupColumn("Colour", ImGuiTableColumnFlags.WidthFixed, Fit("Colour"));
-        ImGui.TableSetupColumn("Render Distance", ImGuiTableColumnFlags.WidthStretch);
+        var landmarkColumn = Text("Landmark", "地标");
+        ImGui.TableSetupColumn(landmarkColumn, ImGuiTableColumnFlags.WidthFixed, NameWidth);
+        SetupCommonColumns();
 
         ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
-        Header("Landmark");
-        Header("On");
-        Header("Label");
-        Header("Colour");
-        Header("Render Distance", DistanceHelp);
+        Header(landmarkColumn);
+        DrawCommonHeaders();
 
-        DrawRow("Passage", _config.Passage, crowdSourced: false, GameIcon.PassageOpen);
-        DrawRow("Return", _config.Return, crowdSourced: false, GameIcon.ReturnOpen);
-        DrawRow("Votife", _config.Votife, crowdSourced: false, GameIcon.Votive);
+        DrawRow(LandmarkName(LandmarkKind.Passage), _config.Passage, crowdSourced: false, GameIcon.PassageOpen);
+        DrawRow(LandmarkName(LandmarkKind.Return), _config.Return, crowdSourced: false, GameIcon.ReturnOpen);
+        DrawRow(LandmarkName(LandmarkKind.Votife), _config.Votife, crowdSourced: false, GameIcon.Votive);
+    }
+
+    private static void SetupCommonColumns()
+    {
+        ImGui.TableSetupColumn(OnColumn, ImGuiTableColumnFlags.WidthFixed, Fit(OnColumn));
+        ImGui.TableSetupColumn(LabelColumn, ImGuiTableColumnFlags.WidthFixed, Fit(LabelColumn));
+        ImGui.TableSetupColumn(ColourColumn, ImGuiTableColumnFlags.WidthFixed, Fit(ColourColumn));
+        ImGui.TableSetupColumn(DistanceColumn, ImGuiTableColumnFlags.WidthStretch);
+    }
+
+    private static void DrawCommonHeaders()
+    {
+        Header(OnColumn);
+        Header(LabelColumn);
+        Header(ColourColumn);
+        Header(DistanceColumn, DistanceHelp);
     }
     
     private static float Fit(string header, bool icon = false) =>
@@ -412,8 +436,8 @@ public sealed class ConfigWindow : Window
     private static float IconSpace => ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.X;
 
     private static float NameWidth => Math.Max(
-        Fit("Accursed Hoard"),
-        IconSpace + Math.Max(Fit("Bronze"), Fit("Mimic", icon: true)));
+        Fit(Hoard),
+        IconSpace + Math.Max(Fit(CofferName(CofferKind.Bronze)), Fit(CofferName(CofferKind.Mimic), icon: true)));
     
     private static void Header(string label, string? help = null)
     {
@@ -451,17 +475,27 @@ public sealed class ConfigWindow : Window
         set(value);
         _config.Save();
     }
-    private void EnumCombo<T>(string id, T current, IEnumerable<T> options, Action<T> set) where T : notnull
+    private static string VfxName(VfxType type) => type switch
+    {
+        VfxType.Pulse => Text("Pulse", "脉冲"),
+        VfxType.Light_Pulse => Text("Soft pulse", "柔和脉冲"),
+        VfxType.Static => Text("Static", "静态"),
+        _ => type.ToString(),
+    };
+
+    private void EnumCombo<T>(string id, T current, IEnumerable<T> options, Action<T> set, Func<T, string>? name = null)
+        where T : struct, Enum
     {
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
 
-        using var combo = ImRaii.Combo(id, current.ToString() ?? string.Empty);
+        string Label(T value) => name is null ? value.ToString() : name(value);
+        using var combo = ImRaii.Combo(id, Label(current));
         if (!combo.Success)
             return;
 
         foreach (var option in options)
         {
-            if (!ImGui.Selectable(option.ToString() ?? string.Empty, EqualityComparer<T>.Default.Equals(current, option)))
+            if (!ImGui.Selectable(Label(option), EqualityComparer<T>.Default.Equals(current, option)))
                 continue;
 
             set(option);
@@ -502,49 +536,49 @@ public sealed class ConfigWindow : Window
 
     private void DrawMinimap()
     {
-        using var tab = ImRaii.TabItem("Minimap");
+        using var tab = ImRaii.TabItem(Text("Minimap", "小地图###Minimap"));
         if (!tab.Success)
             return;
 
         var minimap = _config.Minimap;
 
-        Check("Show minimap", minimap.Enabled, v => minimap.Enabled = v);
+        Check(Text("Show minimap", "显示小地图"), minimap.Enabled, v => minimap.Enabled = v);
 
         using var disabled = ImRaii.Disabled(!minimap.Enabled);
 
-        Check("Show party members", minimap.Party, v => minimap.Party = v);
-        Check("Only show active rooms", minimap.ActiveOnly, v => minimap.ActiveOnly = v);
-        Check("Detach into its own window", minimap.Detached, v => minimap.Detached = v);
+        Check(Text("Show party members", "显示小队成员"), minimap.Party, v => minimap.Party = v);
+        Check(Text("Only show active rooms", "裁去外围空白房间"), minimap.ActiveOnly, v => minimap.ActiveOnly = v);
+        Check(Text("Detach into its own window", "在独立窗口显示"), minimap.Detached, v => minimap.Detached = v);
 
         using (ImRaii.Disabled(!minimap.Detached))
         using (ImRaii.PushIndent())
         {
             var scale = minimap.Scale;
             ImGui.SetNextItemWidth(220 * ImGuiHelpers.GlobalScale);
-            if (ImGui.SliderFloat("Scale", ref scale, 0.5f, 3f, "%.2fx"))
+            if (ImGui.SliderFloat(Text("Scale", "缩放倍率"), ref scale, 0.5f, 3f, "%.2fx"))
                 minimap.Scale = scale;
             SaveOnRelease();
 
             var opacity = minimap.Opacity;
             ImGui.SetNextItemWidth(220 * ImGuiHelpers.GlobalScale);
-            if (ImGui.SliderFloat("Background opacity", ref opacity, 0f, 1f, "%.2f"))
+            if (ImGui.SliderFloat(Text("Background opacity", "背景不透明度"), ref opacity, 0f, 1f, "%.2f"))
                 minimap.Opacity = opacity;
             SaveOnRelease();
 
-            Check("Lock position", minimap.Locked, v => minimap.Locked = v);
-            Check("Click-through", minimap.ClickThrough, v => minimap.ClickThrough = v);
+            Check(Text("Lock position", "锁定窗口位置"), minimap.Locked, v => minimap.Locked = v);
+            Check(Text("Click-through", "鼠标点击穿透"), minimap.ClickThrough, v => minimap.ClickThrough = v);
         }
     }
 
     private void DrawServers()
     {
-        using var tab = ImRaii.TabItem("Servers");
+        using var tab = ImRaii.TabItem(Text("Servers", "服务器###Servers"));
         if (!tab.Success)
             return;
 
         using (ImRaii.Disabled(_network.IsEnabled))
         {
-            Field("Server");
+            Field(Text("Server", "服务器地址"));
             using (var combo = ImRaii.Combo("##server", _config.SelectedServer))
             {
                 if (combo.Success)
@@ -563,70 +597,74 @@ public sealed class ConfigWindow : Window
             ImGui.Spacing();
 
             var style = ImGui.GetStyle();
-            var button = ImGui.CalcTextSize("Add").X + (style.FramePadding.X * 2);
+            var add = Text("Add", "添加");
+            var button = ImGui.CalcTextSize(add).X + (style.FramePadding.X * 2);
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - button - style.ItemSpacing.X);
             ImGui.InputText("##newServer", ref _newServer, 512);
             ImGui.SameLine();
 
             using (ImRaii.Disabled(_adding || _newServer.Length == 0))
             {
-                if (ImGui.Button("Add"))
+                if (ImGui.Button(add))
                     _ = AddAsync(_newServer.Trim());
             }
 
             var pinned = Configuration.Pinned.Contains(_config.SelectedServer);
             using (ImRaii.Disabled(pinned))
             {
-                if (ImGui.Button("Remove selected"))
+                if (ImGui.Button(Text("Remove selected", "移除所选服务器")))
                     Remove(_config.SelectedServer);
             }
 
             if (pinned && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                ImGui.SetTooltip("Built-in servers cannot be removed.");
+                ImGui.SetTooltip(Text("Built-in servers cannot be removed.", "内置服务器无法移除。"));
         }
 
-        Check("Connect on startup", _config.AutoConnect, v => _config.AutoConnect = v);
+        Check(Text("Connect on startup", "插件启动时自动连接"), _config.AutoConnect, v => _config.AutoConnect = v);
 
         if (_network.IsEnabled)
-            ImGui.TextDisabled("Disconnect to change servers.");
+            ImGui.TextDisabled(Text("Disconnect to change servers.", "请先断开连接，再更换服务器。"));
 
         if (_addError is { } error)
-            Palette.TextWrapped(Palette.Red, error);
+            Palette.TextWrapped(Palette.Red, Format("Could not add the server: {0}", "无法添加服务器：{0}", error));
     }
 
     private void DrawData()
     {
-        using var tab = ImRaii.TabItem("Data");
+        using var tab = ImRaii.TabItem(Text("Data", "本地数据###Data"));
         if (!tab.Success)
             return;
 
         if (!_storage.Available)
         {
-            Palette.TextWrapped(Palette.Red, "No local cache. Palantir could not open its database.");
+            Palette.TextWrapped(Palette.Red, Text("No local cache. Palantir could not open its database.",
+                "本地缓存不可用：无法打开 Palantir 数据库。"));
             return;
         }
 
-        ImGui.TextWrapped(
+        ImGui.TextWrapped(Text(
             "You can export your local cache to share them with another player. An export is a " +
             "JSON file with a .orb extension, so you can open it and see exactly what you are " +
             "sending. Useful for periods of server downtime or in the case your chosen server " +
-            "is shut down permanently.");
+            "is shut down permanently.",
+            "可以将本地标记导出为 .orb 文件，与其他玩家共享或离线备份。文件采用 JSON 格式，可以用文本编辑器查看。"));
 
-        ImGui.TextWrapped("Imported markers are never uploaded to a Palantir server.");
+        ImGui.TextWrapped(Text("Imported markers are never uploaded to a Palantir server.",
+            "导入的标记不会上传到 Palantir 服务器。"));
 
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted("Export");
+        ImGui.TextUnformatted(Text("Export", "导出"));
         ImGui.SetNextItemWidth(220 * ImGuiHelpers.GlobalScale);
 
-        using (var combo = ImRaii.Combo("##exportType", TypeFilters[_typeFilter].Label))
+        using (var combo = ImRaii.Combo("##exportType", TypeFilterName(_typeFilter)))
         {
             if (combo.Success)
             {
                 for (var i = 0; i < TypeFilters.Length; i++)
-                    if (ImGui.Selectable(TypeFilters[i].Label, i == _typeFilter))
+                    if (ImGui.Selectable(TypeFilterName(i), i == _typeFilter))
                         _typeFilter = i;
             }
         }
@@ -640,8 +678,8 @@ public sealed class ConfigWindow : Window
 
         using (ImRaii.Disabled(_busy || _selected.Count == 0))
         {
-            if (ImGui.Button("Export..."))
-                _files.SaveFileDialog("Export markers", "Palantir Orb{.orb}",
+            if (ImGui.Button(Text("Export...", "导出…")))
+                _files.SaveFileDialog(Text("Export markers", "导出标记"), Text("Palantir Orb{.orb}", "Palantir 标记文件{.orb}"),
                     $"palantir-export-{DateTime.Now:yyyyMMdd-HHmmss}.orb", ".orb",
                     (ok, path) => { if (ok) _ = ExportAsync(Orb(path)); });
         }
@@ -650,23 +688,26 @@ public sealed class ConfigWindow : Window
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted("Import");
-        ImGui.Checkbox("Trust imported markers as my own discoveries", ref _trustImported);
+        ImGui.TextUnformatted(Text("Import", "导入"));
+        ImGui.Checkbox(Text("Trust imported markers as my own discoveries", "将导入的标记视为自己发现"), ref _trustImported);
 
-        ImGuiComponents.HelpMarker(
+        ImGuiComponents.HelpMarker(Text(
             "Imported markers arrive with only a single confirmation, so they stay hidden until other players " +
             "confirm them or you lower your integrity threshold. Tick this to show them straight away, as though you " +
             "had found them yourself.\n\n" +
-            "Imported markers are never uploaded to a Palantir server either way.");
+            "Imported markers are never uploaded to a Palantir server either way.",
+            "导入的标记默认只有一次确认，达到确认门槛才会显示。勾选此项后，导入的标记会像自己发现的一样显示。" +
+            "\n\n无论是否勾选，导入的标记都不会上传到服务器。"));
 
         var blocker = _dungeon.InDeepDungeon
-            ? "Must not be already in a deep dungeon to import. Imported markers only load when you enter a floorset."
+            ? Text("Must not be already in a deep dungeon to import. Imported markers only load when you enter a floorset.",
+                "请离开深层迷宫后再导入。进入新的楼层组时才会加载导入的标记。")
             : null;
 
         using (ImRaii.Disabled(_busy || blocker is not null))
         {
-            if (ImGui.Button("Import..."))
-                _files.OpenFileDialog("Import markers", "Palantir Orb{.orb},.*",
+            if (ImGui.Button(Text("Import...", "导入…")))
+                _files.OpenFileDialog(Text("Import markers", "导入标记"), Text("Palantir Orb{.orb},.*", "Palantir 标记文件{.orb},.*"),
                     (ok, paths) => { if (ok && paths.Count > 0) _ = ImportAsync(paths[0]); }, 1);
         }
 
@@ -677,12 +718,14 @@ public sealed class ConfigWindow : Window
             Palette.TextWrapped(_dataFailed ? Palette.Red : Palette.Green, message);
     }
 
+    private static string TypeFilterName(int index) => Text(TypeFilters[index].English, TypeFilters[index].Chinese);
+
     private static string GroupName(string group) => group switch
     {
-        "Palace" => "Palace of the Dead",
-        "HeavenOnHigh" => "Heaven-on-High",
-        "EurekaOrthos" => "Eureka Orthos",
-        "PilgrimsTraverse" => "Pilgrim's Traverse",
+        "Palace" => Text("Palace of the Dead", "死者宫殿"),
+        "HeavenOnHigh" => Text("Heaven-on-High", "天之御柱"),
+        "EurekaOrthos" => Text("Eureka Orthos", "正统优雷卡"),
+        "PilgrimsTraverse" => Text("Pilgrim's Traverse", "朝圣交错路"),
         _ => group,
     };
 
@@ -708,11 +751,11 @@ public sealed class ConfigWindow : Window
             var export = new MarkerExport(Storage.ExportVersion, DateTime.UtcNow, markers);
             await File.WriteAllTextAsync(path, JsonSerializer.Serialize(export, Json));
 
-            message = $"Exported {markers.Length} marker(s).";
+            message = Format("Exported {0} marker(s).", "已导出 {0} 个标记。", markers.Length);
         }
         catch (Exception ex)
         {
-            message = ex.Message;
+            message = Format("Export failed: {0}", "导出失败：{0}", ex.Message);
             failed = true;
         }
 
@@ -728,11 +771,12 @@ public sealed class ConfigWindow : Window
         try
         {
             var export = JsonSerializer.Deserialize<MarkerExport>(await File.ReadAllTextAsync(path), Json)
-                         ?? throw new InvalidOperationException("That file is empty.");
+                         ?? throw new InvalidOperationException(Text("That file is empty.", "标记文件为空。"));
 
             if (export.Version != Storage.ExportVersion)
-                throw new InvalidOperationException(
-                    $"That file is export v{export.Version}; this plugin reads v{Storage.ExportVersion}.");
+                throw new InvalidOperationException(Format(
+                    "That file is export v{0}; this plugin reads v{1}.",
+                    "文件格式版本为 v{0}，当前插件只支持 v{1}。", export.Version, Storage.ExportVersion));
 
             var markers = (export.Markers ?? [])
                 .Where(m => Territories.IsDeepDungeon(m.Territory)
@@ -744,12 +788,13 @@ public sealed class ConfigWindow : Window
 
             var (added, known) = await _storage.Import(markers, _trustImported);
 
-            message = $"{added} imported, {known} already known, " +
-                      $"{(export.Markers?.Length ?? 0) - markers.Length} rejected.";
+            message = Format("{0} imported, {1} already known, {2} rejected.",
+                "已导入 {0} 个，已有 {1} 个，已跳过 {2} 条无效或重复记录。",
+                added, known, (export.Markers?.Length ?? 0) - markers.Length);
         }
         catch (Exception ex)
         {
-            message = ex.Message;
+            message = Format("Import failed: {0}", "导入失败：{0}", ex.Message);
             failed = true;
         }
 

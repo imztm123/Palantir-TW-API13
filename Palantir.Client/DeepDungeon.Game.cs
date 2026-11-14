@@ -178,11 +178,11 @@ public sealed partial class DeepDungeon
             else if (isHoard)
                 hoards.Add(obj.Position);
             else if (DungeonObjects.Passage.Contains(baseId))
-                landmarks.Add(new(obj.Position, LandmarkKind.Passage));
+                landmarks.Add(ReadLandmark(obj, LandmarkKind.Passage));
             else if (DungeonObjects.Return.Contains(baseId))
-                landmarks.Add(new(obj.Position, LandmarkKind.Return));
+                landmarks.Add(ReadLandmark(obj, LandmarkKind.Return));
             else if (DungeonObjects.Candelabra == baseId)
-                landmarks.Add(new(obj.Position, LandmarkKind.Votife));
+                landmarks.Add(ReadLandmark(obj, LandmarkKind.Votife));
 
             var cell = MarkerId.Normalize(obj.Position.X, obj.Position.Y, obj.Position.Z);
             var key = (baseId, cell.X, cell.Y, cell.Z);
@@ -193,7 +193,7 @@ public sealed partial class DeepDungeon
             if (_sight && DungeonObjects.TrapVfx.TryGetValue(baseId, out var name))
             {
                 _scanned.Add(key);
-                _revealedWork[cell] = new RevealedTrap(obj.Position, name);
+                _revealedWork[cell] = new RevealedTrap(obj.Position, Localization.Text(name.English, name.Chinese));
                 revealedChanged = true;
                 Detach(ReportAsync(obj.Position, MarkerType.Trap, Discovery.Revealed));
             }
@@ -214,6 +214,9 @@ public sealed partial class DeepDungeon
             Invalidate();
         }
     }
+
+    private static Landmarks ReadLandmark(IGameObject obj, LandmarkKind kind) =>
+        new(obj.Position, kind, Localization.IsSimplifiedChinese ? obj.Name.TextValue : null);
 
     private static CofferKind? CofferAt(IGameObject obj, uint baseId) => baseId switch
     {

@@ -3,6 +3,7 @@ using System.Text.Json;
 using Dalamud.Plugin.Services;
 using Microsoft.AspNetCore.SignalR.Client;
 using Palantir.Common;
+using static Palantir.Localization;
 
 namespace Palantir;
 
@@ -30,12 +31,15 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
     public async Task<ServerMetadata> MetadataAsync(string server, CancellationToken ct = default)
     {
         var metadata = await _http.GetFromJsonAsync<ServerMetadata>($"{Root(server)}/metadata", Json, ct)
-                       ?? throw new InvalidOperationException("Server returned no metadata.");
+                       ?? throw new InvalidOperationException(Text("Server returned no metadata.", "服务器未返回元数据。"));
 
         if (metadata.ProtocolVersion != Protocol.Version)
-            throw new InvalidOperationException(
-                $"Server speaks protocol v{metadata.ProtocolVersion}, this plugin speaks v{Protocol.Version}. " +
-                (metadata.ProtocolVersion > Protocol.Version ? "Update Palantir." : "The server needs updating."));
+            throw new InvalidOperationException(Format(
+                "Server uses protocol v{0}; this plugin uses v{1}. {2}",
+                "服务器使用协议 v{0}，当前插件使用 v{1}。{2}", metadata.ProtocolVersion, Protocol.Version,
+                metadata.ProtocolVersion > Protocol.Version
+                    ? Text("Update Palantir.", "请更新 Palantir。")
+                    : Text("The server needs updating.", "请更新服务器端。")));
 
         return metadata;
     }
@@ -109,7 +113,7 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
 
     private HubConnection Ready() => _hub is { State: HubConnectionState.Connected } hub
         ? hub
-        : throw new InvalidOperationException("Not connected to a Palantir server.");
+        : throw new InvalidOperationException(Text("Not connected to a Palantir server.", "尚未连接到 Palantir 服务器。"));
 
     private HubConnection Build(string server)
     {
@@ -209,12 +213,12 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
         var response = await _http.PostAsJsonAsync($"{Root(_server)}/auth", new AuthRequest(config.GetAccount(_server)), Json);
 
         if (!response.IsSuccessStatusCode)
-            throw new InvalidOperationException(
-                $"Authentication failed ({(int)response.StatusCode}): " +
-                (Detail(await response.Content.ReadAsStringAsync()) ?? response.ReasonPhrase));
+            throw new InvalidOperationException(Format(
+                "Authentication failed ({0}): {1}", "服务器认证失败（{0}）：{1}", (int)response.StatusCode,
+                Detail(await response.Content.ReadAsStringAsync()) ?? response.ReasonPhrase));
 
         var auth = await response.Content.ReadFromJsonAsync<AuthResponse>(Json)
-                   ?? throw new InvalidOperationException("Authentication returned no token.");
+                   ?? throw new InvalidOperationException(Text("Authentication returned no token.", "服务器认证未返回令牌。"));
 
         config.SetAccount(_server, auth.AccountId);
         _token = auth.Token;

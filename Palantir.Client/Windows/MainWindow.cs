@@ -3,6 +3,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
+using static Palantir.Localization;
 
 namespace Palantir.Windows;
 
@@ -83,7 +84,8 @@ public sealed class MainWindow : Window
 
         using (ImRaii.Disabled(_busy || _config.SelectedServer.Length == 0))
         {
-            if (ImGui.Button(enabled ? "Disconnect" : "Connect", new Vector2(110, 0)))
+            if (ImGui.Button(enabled ? Text("Disconnect", "断开连接") : Text("Connect", "连接服务器"),
+                    new Vector2(110, 0)))
                 _ = ToggleAsync(enabled);
         }
 
@@ -92,21 +94,25 @@ public sealed class MainWindow : Window
         DrawStatus(connected, enabled);
 
         if (!connected && _network.LastError is { } error)
-            Palette.TextWrapped(Palette.Red, error);
+            Palette.TextWrapped(Palette.Red, Format("Connection failed: {0}", "连接失败：{0}", error));
 
         ImGui.Separator();
 
         var presence = _network.Presence;
-        ImGui.TextUnformatted($"{presence.Online} online, {presence.InDungeon} in a deep dungeon");
+        ImGui.TextUnformatted(Format("{0} online, {1} in a deep dungeon", "在线 {0} 人，深层迷宫内 {1} 人",
+            presence.Online, presence.InDungeon));
 
         if (_dungeon.InDeepDungeon)
         {
-            ImGui.TextUnformatted($"Floor {_dungeon.Floor} - {_dungeon.Visible.Count} markers known");
+            ImGui.TextUnformatted(Format("Floor {0} - {1} markers known", "第 {0} 层 · {1} 个已知标记",
+                _dungeon.Floor, _dungeon.Visible.Count));
 
             if (!connected)
                 Palette.TextWrapped(Palette.Amber, _storage.Available
-                    ? "Discoveries are saved locally and upload when you reconnect."
-                    : "Discoveries upload only if you reconnect before leaving this floorset.");
+                    ? Text("Discoveries are saved locally and upload when you reconnect.",
+                        "发现的标记会保存在本地，重新连接后上传。")
+                    : Text("Discoveries upload only if you reconnect before leaving this floorset.",
+                        "在离开当前楼层组前重新连接，才能上传发现的标记。"));
         }
 
         if (!_config.Minimap.Detached && _minimap.Current() is { } map)
@@ -117,12 +123,12 @@ public sealed class MainWindow : Window
 
         ImGui.Separator();
 
-        if (ImGui.Button("Settings"))
+        if (ImGui.Button(Text("Settings", "设置")))
             _settings.Toggle();
 
 #if DEBUG
         ImGui.SameLine();
-        if (ImGui.Button("Debug"))
+        if (ImGui.Button(Text("Debug", "调试")))
             _debug.Toggle();
 #endif
     }
@@ -132,26 +138,31 @@ public sealed class MainWindow : Window
         var cache = _storage.Available;
 
         var (wifi, wifiTip) = connected
-            ? (Palette.Green, $"Connected to {_config.SelectedServer}!")
+            ? (Palette.Green, Format("Connected to {0}!", "已连接到 {0}", _config.SelectedServer))
             : enabled
                 ? (Palette.Amber, _network.IsRetrying
-                    ? "Reconnecting..."
-                    : "Connecting...")
-                : (Palette.Red, "Not connected. Only markers already in your local cache will be displayed.");
+                    ? Text("Reconnecting...", "正在重新连接……")
+                    : Text("Connecting...", "正在连接……"))
+                : (Palette.Red, Text("Not connected. Only markers already in your local cache will be displayed.",
+                    "未连接服务器。只显示本地缓存中的已记录标记。"));
 
         var (database, databaseTip) = cache
-            ? (Palette.Green, "Local cache active.")
+            ? (Palette.Green, Text("Local cache active.", "本地缓存可用。"))
             : connected
-                ? (Palette.Amber, "No local cache. Discoveries upload as you find them, but are lost " +
-                                  "if the connection drops and you leave the floorset.")
-                : (Palette.Red, "No local cache and no server. Discoveries are lost when you leave this floorset.");
+                ? (Palette.Amber, Text("No local cache. Discoveries upload as you find them, but are lost " +
+                    "if the connection drops and you leave the floorset.",
+                    "本地缓存不可用。发现的标记会立即上传；如果断开连接并离开当前楼层组，未上传的标记会丢失。"))
+                : (Palette.Red, Text("No local cache and no server. Discoveries are lost when you leave this floorset.",
+                    "本地缓存不可用，也未连接服务器。离开当前楼层组时，发现的标记会丢失。"));
 
         var (hook, hookTip) = _dungeon.HookActive
-            ? (Palette.Green, "ActionEffectHandler hook initialized.")
+            ? (Palette.Green, Text("ActionEffectHandler hook initialized.", "技能效果监听已启用。"))
             : cache || connected
-                ? (Palette.Amber, "ActionEffectHandler hook failed. Markers revealed by a Pomander " +
-                                  "of Sight, the Accursed Hoard and markers already in your local cache still function.")
-                : (Palette.Red, "ActionEffectHandler hook failed, with no local cache and no server to fall back on.");
+                ? (Palette.Amber, Text("ActionEffectHandler hook failed. Accursed Hoard and cached markers " +
+                    "still work, but detecting triggered traps and the effects of Sight or Safety may fail.",
+                    "技能效果监听未启用。仍可识别埋藏的宝藏和显示缓存标记；可能无法记录已触发的陷阱，或识别全景、咒印解除效果。"))
+                : (Palette.Red, Text("ActionEffectHandler hook failed, with no local cache and no server to fall back on.",
+                    "技能效果监听未启用，本地缓存和服务器连接也不可用。"));
 
         Icon(FontAwesomeIcon.Wifi, wifi, wifiTip);
         ImGui.SameLine();
