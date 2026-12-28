@@ -1,12 +1,12 @@
 [
   {
-    "Author": "kawaii, Ice / NiGuangOwO（本地化適配）",
+    "Author": "kawaii, Ice / NiGuangOwO（本地化適配）, LeftEarbud",
     "Name": "Palantir",
     "InternalName": "Palantir",
     "IconUrl": "https://raw.githubusercontent.com/imztm123/Palantir-TW-API13/main/images/icon.png",
-    "AssemblyVersion": "0.0.0.10",
+    "AssemblyVersion": "0.0.0.11",
     "TestingAssemblyVersion": null,
-    "Description": "Palantir 延續了 Liza Carvelli 的 PalacePal，透過玩家共享的資料標出已記錄的陷阱和埋藏的寶藏。還可顯示寶箱、傳送與再生設施、怪物警戒範圍和小地圖。怪物警戒提示參考了 Jukka 的 Necrolens。\n\n【台服 API 13 移植】以國服 0.0.0.10 回溯移植的繁中實驗版，僅供台服／繁中 Dalamud API 13 使用。尚未在真實台服客戶端內實機驗證，請先備份設定。",
+    "Description": "Palantir 延續了 Liza Carvelli 的 PalacePal，透過玩家共享的資料標出已記錄的陷阱和埋藏的寶藏。還可顯示寶箱、傳送與再生設施、怪物警戒範圍和小地圖。怪物警戒提示參考了 Jukka 的 Necrolens。\n\n【台服 API 13 移植】由國服 0.0.0.10 回溯移植、LeftEarbud 在地化的台灣繁中實驗版，僅供台服／繁中 Dalamud API 13 使用。尚未在真實台服客戶端內實機驗證，請先備份設定。",
     "Punchline": "深層迷宮的陷阱、寶藏和怪物警戒範圍提示。（台服繁中 API 13 實驗版）",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/imztm123/Palantir-TW-API13",
@@ -18,15 +18,15 @@
     "LoadPriority": 0,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/imztm123/Palantir-TW-API13/releases/download/tw-api13-v0.0.0.10/Palantir-TW-API13-v0.0.0.10.zip",
+    "DownloadLinkInstall": "https://github.com/imztm123/Palantir-TW-API13/releases/download/tw-api13-v0.0.0.11/Palantir-TW-API13-v0.0.0.11.zip",
     "DownloadLinkTesting": null,
-    "DownloadLinkUpdate": "https://github.com/imztm123/Palantir-TW-API13/releases/download/tw-api13-v0.0.0.10/Palantir-TW-API13-v0.0.0.10.zip",
+    "DownloadLinkUpdate": "https://github.com/imztm123/Palantir-TW-API13/releases/download/tw-api13-v0.0.0.11/Palantir-TW-API13-v0.0.0.11.zip",
     "Tags": [
       "深層迷宮",
       "死者宮殿",
       "天之御柱",
       "正統優雷卡",
-      "朝聖交錯路",
+      "朝聖者之路",
       "deep dungeon",
       "palace of the dead",
       "heaven-on-high",
@@ -34,8 +34,8 @@
       "pilgrim's traverse",
       "necrolens"
     ],
-    "Changelog": "首個台服 API 13／繁中移植實驗版：移植至 .NET 9、改用台服 API 13 的 Pictomancy、繁體中文介面。伺服器連線與標記下載已實測；遊戲內渲染尚待台服客戶端驗收。",
+    "Changelog": "補完台灣繁體中文在地化：校訂全部玩家可見字串與台灣用語、翻譯小地圖視窗標題及繪圖模式名稱。作者欄新增 LeftEarbud。插件功能與 API 13 相容性沿用 0.0.0.10。",
     "AcceptsFeedback": true,
-    "LastUpdate": 1798459879
+    "LastUpdate": 1798462921
   }
 ]

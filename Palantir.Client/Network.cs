@@ -31,12 +31,12 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
     public async Task<ServerMetadata> MetadataAsync(string server, CancellationToken ct = default)
     {
         var metadata = await _http.GetFromJsonAsync<ServerMetadata>($"{Root(server)}/metadata", Json, ct)
-                       ?? throw new InvalidOperationException(Text("Server returned no metadata.", "伺服器未返回中繼資料。"));
+                       ?? throw new InvalidOperationException(Text("Server returned no metadata.", "伺服器未傳回中繼資料。"));
 
         if (metadata.ProtocolVersion != Protocol.Version)
             throw new InvalidOperationException(Format(
                 "Server uses protocol v{0}; this plugin uses v{1}. {2}",
-                "伺服器使用協議 v{0}，當前外掛使用 v{1}。{2}", metadata.ProtocolVersion, Protocol.Version,
+                "伺服器使用協定 v{0}，目前外掛使用 v{1}。{2}", metadata.ProtocolVersion, Protocol.Version,
                 metadata.ProtocolVersion > Protocol.Version
                     ? Text("Update Palantir.", "請更新 Palantir。")
                     : Text("The server needs updating.", "請更新伺服器端。")));
@@ -218,7 +218,7 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
                 Detail(await response.Content.ReadAsStringAsync()) ?? response.ReasonPhrase));
 
         var auth = await response.Content.ReadFromJsonAsync<AuthResponse>(Json)
-                   ?? throw new InvalidOperationException(Text("Authentication returned no token.", "伺服器認證未返回令牌。"));
+                   ?? throw new InvalidOperationException(Text("Authentication returned no token.", "伺服器認證未傳回權杖。"));
 
         config.SetAccount(_server, auth.AccountId);
         _token = auth.Token;

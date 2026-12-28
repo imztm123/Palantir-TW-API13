@@ -84,7 +84,7 @@ public sealed class MainWindow : Window
 
         using (ImRaii.Disabled(_busy || _config.SelectedServer.Length == 0))
         {
-            if (ImGui.Button(enabled ? Text("Disconnect", "斷開連線") : Text("Connect", "連線伺服器"),
+            if (ImGui.Button(enabled ? Text("Disconnect", "中斷連線") : Text("Connect", "連線伺服器"),
                     new Vector2(110, 0)))
                 _ = ToggleAsync(enabled);
         }
@@ -110,9 +110,9 @@ public sealed class MainWindow : Window
             if (!connected)
                 Palette.TextWrapped(Palette.Amber, _storage.Available
                     ? Text("Discoveries are saved locally and upload when you reconnect.",
-                        "發現的標記會儲存在本地，重新連線後上傳。")
+                        "發現的標記會儲存在本機，重新連線後上傳。")
                     : Text("Discoveries upload only if you reconnect before leaving this floorset.",
-                        "在離開當前樓層組前重新連線，才能上傳發現的標記。"));
+                        "在離開目前樓層組前重新連線，才能上傳發現的標記。"));
         }
 
         if (!_config.Minimap.Detached && _minimap.Current() is { } map)
@@ -138,31 +138,31 @@ public sealed class MainWindow : Window
         var cache = _storage.Available;
 
         var (wifi, wifiTip) = connected
-            ? (Palette.Green, Format("Connected to {0}!", "已連線到 {0}", _config.SelectedServer))
+            ? (Palette.Green, Format("Connected to {0}!", "已連線至 {0}！", _config.SelectedServer))
             : enabled
                 ? (Palette.Amber, _network.IsRetrying
                     ? Text("Reconnecting...", "正在重新連線……")
                     : Text("Connecting...", "正在連線……"))
                 : (Palette.Red, Text("Not connected. Only markers already in your local cache will be displayed.",
-                    "未連線伺服器。只顯示本地快取中的已記錄標記。"));
+                    "尚未連線至伺服器。只會顯示本機快取中已記錄的標記。"));
 
         var (database, databaseTip) = cache
-            ? (Palette.Green, Text("Local cache active.", "本地快取可用。"))
+            ? (Palette.Green, Text("Local cache active.", "本機快取可用。"))
             : connected
                 ? (Palette.Amber, Text("No local cache. Discoveries upload as you find them, but are lost " +
                     "if the connection drops and you leave the floorset.",
-                    "本地快取不可用。發現的標記會立即上傳；如果斷開連線並離開當前樓層組，未上傳的標記會丟失。"))
+                    "本機快取不可用。發現的標記會立即上傳；如果連線中斷並離開目前樓層組，未上傳的標記會遺失。"))
                 : (Palette.Red, Text("No local cache and no server. Discoveries are lost when you leave this floorset.",
-                    "本地快取不可用，也未連線伺服器。離開當前樓層組時，發現的標記會丟失。"));
+                    "本機快取不可用，也未連線至伺服器。離開目前樓層組時，發現的標記會遺失。"));
 
         var (hook, hookTip) = _dungeon.HookActive
             ? (Palette.Green, Text("ActionEffectHandler hook initialized.", "技能效果監聽已啟用。"))
             : cache || connected
                 ? (Palette.Amber, Text("ActionEffectHandler hook failed. Accursed Hoard and cached markers " +
                     "still work, but detecting triggered traps and the effects of Sight or Safety may fail.",
-                    "技能效果監聽未啟用。仍可識別埋藏的寶藏和顯示快取標記；可能無法記錄已觸發的陷阱，或識別全景、咒印解除效果。"))
+                    "技能效果監聽未啟用。仍可識別埋藏的寶藏和顯示快取標記；可能無法記錄已觸發的陷阱，或識別全景、咒印解除的效果。"))
                 : (Palette.Red, Text("ActionEffectHandler hook failed, with no local cache and no server to fall back on.",
-                    "技能效果監聽未啟用，本地快取和伺服器連線也不可用。"));
+                    "技能效果監聽未啟用，本機快取和伺服器連線也不可用。"));
 
         Icon(FontAwesomeIcon.Wifi, wifi, wifiTip);
         ImGui.SameLine();

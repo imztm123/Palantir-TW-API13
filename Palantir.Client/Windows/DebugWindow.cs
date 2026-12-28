@@ -30,7 +30,7 @@ public sealed class DebugWindow(Configuration config, Network network, Storage s
             "第 {0} 層 · 已取得寶藏 {1} 個 · 位於深層迷宮：{2}", floor, hoards, Flag(dungeon.InDeepDungeon)));
         ImGui.TextUnformatted(Format("Layout {0}", "佈局型別：{0}", layout));
 
-        ImGui.TextUnformatted(Format("Hub {0} · storage {1}", "伺服器：{0} · 本地快取：{1}", HubState(network.State),
+        ImGui.TextUnformatted(Format("Hub {0} · storage {1}", "伺服器：{0} · 本機快取：{1}", HubState(network.State),
             storage.Available ? Text("ready", "可用") : Text("unavailable", "不可用")));
         ImGui.TextUnformatted(Format("{0} known · {1} revealed · {2} coffers", "已知標記 {0} 個 · 已顯現陷阱 {1} 個 · 寶箱 {2} 個",
             dungeon.Visible.Count, dungeon.Revealed.Count, dungeon.Coffers.Count));

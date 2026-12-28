@@ -47,11 +47,11 @@ public sealed class ConfigWindow : Window
     private static string OnColumn => Text("On", "啟用");
     private static string LabelColumn => Text("Label", "名稱");
     private static string ColourColumn => Text("Colour", "顏色");
-    private static string FillColumn => Text("Fill", "填充");
+    private static string FillColumn => Text("Fill", "填滿");
     private static string IntegrityColumn => Text("Integrity", "確認次數");
     private static string DistanceColumn => Text("Render Distance", "顯示距離");
     private static string ModeColumn => Text("Mode", "繪製模式");
-    private static string VfxColumn => Text("VFX Type", "特效樣式");
+    private static string VfxColumn => Text("VFX Type", "特效類型");
 
     private static readonly RenderMode[] RenderModes = Enum.GetValues<RenderMode>();
     private static readonly VfxType[] VfxTypes = Enum.GetValues<VfxType>();
@@ -173,7 +173,7 @@ public sealed class ConfigWindow : Window
                     "Fills the marker with a faded version of its colour. Off leaves the outer ring " +
                     "only, so you can still see the ground underneath.\n\n" +
                     "DirectX render mode only. VFX omens are the game's own filled effects.",
-                    "用半透明顏色填充標記。關閉後只顯示外圈，方便看清地面。\n\n僅適用於 DirectX。VFX 使用遊戲內自帶填充的特效。"));
+                    "以半透明顏色填滿標記。關閉後只顯示外圈，方便看清地面。\n\n僅適用於 DirectX。VFX 使用遊戲內建的填滿特效。"));
                 Header(IntegrityColumn, Text(
                     "How many players have to confirm the same spot before Palantir shows it to you.\n\n" +
                     "Traps and hoards you find yourself always show up, however low the number.\n\n" +
@@ -183,9 +183,9 @@ public sealed class ConfigWindow : Window
                     "Recommended: 4 for traps, 2 for the Accursed Hoard. Traps are in nearly every " +
                     "room, so they reach 4 confirmations quickly. There is only one potential hoard per floor, so these " +
                     "accumulate confirmations much less quickly.",
-                    "同一位置達到此確認次數後才會顯示。自己發現的陷阱和寶藏始終顯示。\n\n" +
-                    "設為 0 會顯示所有記錄，包括僅有一次確認的標記。數值越高，標記通常越可靠，但罕見標記可能一直達不到門檻。\n\n" +
-                    "建議陷阱設為 4，埋藏的寶藏設為 2；每層最多隻有一處寶藏，累積確認較慢。"));
+                    "同一位置達到此確認次數後才會顯示。自己發現的陷阱和寶藏一律會顯示。\n\n" +
+                    "設為 0 會顯示所有紀錄，包括只有一人回報過的標記（含誤報）。數值越高通常越可靠，但標記需要更久才會出現，冷門點位可能永遠達不到門檻。\n\n" +
+                    "建議陷阱設為 4，埋藏的寶藏設為 2；每層最多只有一處寶藏，累積確認較慢。"));
                 Header(DistanceColumn, DistanceHelp);
                 Header(ModeColumn, Text(
                     "DirectX is the default. Markers are drawn over the game, so they stay visible " +
@@ -193,8 +193,8 @@ public sealed class ConfigWindow : Window
                     "VFX uses the game's own omen effects. They look native and sit on the ground, but " +
                     "anything in front of them hides them, and they are easy to mistake for an enemy's " +
                     "attack telegraph.",
-                    "DirectX（預設）：在遊戲畫面上疊加標記，牆壁、怪物和玩家不會遮擋。\n\n" +
-                    "VFX：使用貼在地面上的遊戲特效，可能被遮擋，也容易與敵方攻擊範圍混淆。"));
+                    "DirectX（預設）：將標記疊加在遊戲畫面上，牆壁、怪物和其他玩家都不會遮住。\n\n" +
+                    "VFX：使用遊戲內建的地面特效，外觀較自然，但會被前方物件遮住，也容易和敵人的攻擊範圍提示混淆。"));
 
                 DrawRow(Text("Traps", "陷阱"), _config.Traps, crowdSourced: true);
                 DrawRow(Hoard, _config.Hoards, crowdSourced: true);
@@ -230,7 +230,7 @@ public sealed class ConfigWindow : Window
 
             if (category.Mode != RenderMode.DirectX && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 ImGui.SetTooltip(Text("Only applies to the DirectX render mode. VFX omens are the game's own filled effects.",
-                    "僅適用於 DirectX。VFX 使用遊戲內自帶填充的特效。"));
+                    "僅適用於 DirectX 模式。VFX 是遊戲內建的填滿特效。"));
 
             ImGui.TableNextColumn();
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
@@ -250,7 +250,7 @@ public sealed class ConfigWindow : Window
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
 
-        EnumCombo("##Mode", category.Mode, RenderModes, v => category.Mode = v);
+        EnumCombo("##Mode", category.Mode, RenderModes, v => category.Mode = v, RenderModeName);
     }
     private void DrawRow(string label, MobCategory category, bool vfxOption, bool customVfx, uint? icon = null)
     {
@@ -277,7 +277,7 @@ public sealed class ConfigWindow : Window
             return;
 
         ImGui.TableNextColumn();
-        EnumCombo("##mode", category.Mode, RenderModes, v => category.Mode = v);
+        EnumCombo("##mode", category.Mode, RenderModes, v => category.Mode = v, RenderModeName);
 
         if (!customVfx)
             return;
@@ -294,13 +294,14 @@ public sealed class ConfigWindow : Window
         var blocker = (traps.Enabled, hoards.Enabled) switch
         {
             (false, _) or (_, false) => Text("Enable both traps and the Accursed Hoard to merge them.",
-                "同時啟用陷阱和埋藏的寶藏後才能合併。"),
+                "需同時啟用陷阱和埋藏的寶藏才能合併。"),
             _ when traps.Mode != RenderMode.DirectX || hoards.Mode != RenderMode.DirectX =>
                 Text("Both categories must use the DirectX render mode. VFX omens are separate game " +
-                     "objects and cannot be blended into one marker.", "兩類標記都必須使用 DirectX。VFX 特效無法合併。"),
+                     "objects and cannot be blended into one marker.",
+                    "兩類標記都必須使用 DirectX 模式；VFX 是分開的遊戲物件，無法合併成同一個標記。"),
             _ when !traps.Fill => Text("Traps must be filled to merge. The merged marker uses the trap " +
                 "colour as its body and the hoard colour as its outline.",
-                "請先啟用陷阱的填充。合併後的標記以內圈表示陷阱顏色，外圈表示寶藏顏色。"),
+                "必須先啟用陷阱的填滿。合併後以陷阱顏色作為內圈、寶藏顏色作為外圈。"),
             _ => null,
         };
 
@@ -314,7 +315,7 @@ public sealed class ConfigWindow : Window
             ImGuiComponents.HelpMarker(Text(
                 "A trap and a hoard can share the same spot. Rather than draw two rings fighting " +
                 "over the same ground, draw one with the trap's body colour and the hoard's outline.",
-                "陷阱與寶藏在同一位置時，只畫一個標記：填充用陷阱的顏色，外圈用寶藏的顏色。"));
+                "陷阱與寶藏在同一位置時，只畫一個標記：填滿用陷阱的顏色，外圈用寶藏的顏色。"));
     }
 
     private void DrawCofferSection()
@@ -344,7 +345,7 @@ public sealed class ConfigWindow : Window
         NameCell(CofferName(CofferKind.Mimic), Text(
             "Only detects mimics disguised as bronze coffers: up to floor 49 in Palace of the Dead, " +
             "and up to floor 29 in other deep dungeons. Uses the trap colour and draw distance, in DirectX mode.",
-            "只標記偽裝成銅寶箱的擬態怪：死者宮殿第 49 層及以下，其餘深層迷宮第 29 層及以下。" +
+            "只標記偽裝成銅寶箱的擬態怪：死者宮殿第 49 層以下，其他深層迷宮第 29 層以下。" +
             "使用陷阱的顏色和顯示距離，固定以 DirectX 繪製。"),
             GameIcon.ChestBronze);
 
@@ -368,7 +369,7 @@ public sealed class ConfigWindow : Window
         if (!table.Success)
             return;
 
-        var typeColumn = Text("Type", "警戒型別");
+        var typeColumn = Text("Type", "警戒類型");
         ImGui.TableSetupColumn(typeColumn, ImGuiTableColumnFlags.WidthFixed, NameWidth);
         SetupCommonColumns();
         ImGui.TableSetupColumn(ModeColumn, ImGuiTableColumnFlags.WidthFixed, Math.Max(Fit(ModeColumn, icon: true), 90 * ImGuiHelpers.GlobalScale));
@@ -381,12 +382,12 @@ public sealed class ConfigWindow : Window
         Header(ModeColumn, Text(
             "DirectX overlays aggro ranges. Patrols can show both a facing arrow and their aggro range.\n\n" +
             "VFX uses the game's own ground effects, which can be obscured and mistaken for enemy attack telegraphs.",
-            "DirectX（預設）：在畫面上疊加警戒範圍。可以同時顯示巡邏怪物的朝向箭頭和警戒範圍。\n\n" +
-            "VFX：使用貼在地面上的遊戲特效，可能被遮擋，也容易與敵方攻擊範圍混淆。"));
+            "DirectX（預設）：在畫面上疊加警戒範圍。巡邏怪物可以同時顯示朝向箭頭和警戒範圍。\n\n" +
+            "VFX：使用遊戲內建的地面特效，可能會被遮住，也容易和敵人的攻擊範圍提示混淆。"));
         Header(VfxColumn, Text(
             "Applies to circular VFX only. Pulse is the default. Soft pulse has a raised ring and a gentler pulse. " +
             "Static is a plain circle.",
-            "只用於圓形 VFX 特效。脈衝（預設）的閃動較明顯；柔和脈衝帶有略高於地面的外圈；靜態只顯示圓圈。"));
+            "僅套用於圓形 VFX。脈衝（預設）是明顯的閃動效果；柔和脈衝有稍微浮起的圓環，閃動較柔和；靜態則是固定圓圈。"));
 
         DrawRow(Text("Sight", "視覺警戒"), _config.SightMobs, true, false, 240201);
         DrawRow(Text("Proximity", "接近警戒"), _config.ProximityMobs, true, true, 240212);
@@ -547,7 +548,7 @@ public sealed class ConfigWindow : Window
         using var disabled = ImRaii.Disabled(!minimap.Enabled);
 
         Check(Text("Show party members", "顯示小隊成員"), minimap.Party, v => minimap.Party = v);
-        Check(Text("Only show active rooms", "裁去外圍空白房間"), minimap.ActiveOnly, v => minimap.ActiveOnly = v);
+        Check(Text("Only show active rooms", "裁掉外圍空白房間"), minimap.ActiveOnly, v => minimap.ActiveOnly = v);
         Check(Text("Detach into its own window", "在獨立視窗顯示"), minimap.Detached, v => minimap.Detached = v);
 
         using (ImRaii.Disabled(!minimap.Detached))
@@ -566,7 +567,7 @@ public sealed class ConfigWindow : Window
             SaveOnRelease();
 
             Check(Text("Lock position", "鎖定視窗位置"), minimap.Locked, v => minimap.Locked = v);
-            Check(Text("Click-through", "滑鼠點選穿透"), minimap.ClickThrough, v => minimap.ClickThrough = v);
+            Check(Text("Click-through", "滑鼠點擊穿透"), minimap.ClickThrough, v => minimap.ClickThrough = v);
         }
     }
 
@@ -578,7 +579,7 @@ public sealed class ConfigWindow : Window
 
         using (ImRaii.Disabled(_network.IsEnabled))
         {
-            Field(Text("Server", "伺服器地址"));
+            Field(Text("Server", "伺服器位址"));
             using (var combo = ImRaii.Combo("##server", _config.SelectedServer))
             {
                 if (combo.Success)
@@ -623,7 +624,7 @@ public sealed class ConfigWindow : Window
         Check(Text("Connect on startup", "外掛啟動時自動連線"), _config.AutoConnect, v => _config.AutoConnect = v);
 
         if (_network.IsEnabled)
-            ImGui.TextDisabled(Text("Disconnect to change servers.", "請先斷開連線，再更換伺服器。"));
+            ImGui.TextDisabled(Text("Disconnect to change servers.", "請先中斷連線，再更換伺服器。"));
 
         if (_addError is { } error)
             Palette.TextWrapped(Palette.Red, Format("Could not add the server: {0}", "無法新增伺服器：{0}", error));
@@ -631,14 +632,14 @@ public sealed class ConfigWindow : Window
 
     private void DrawData()
     {
-        using var tab = ImRaii.TabItem(Text("Data", "本地資料###Data"));
+        using var tab = ImRaii.TabItem(Text("Data", "本機資料###Data"));
         if (!tab.Success)
             return;
 
         if (!_storage.Available)
         {
             Palette.TextWrapped(Palette.Red, Text("No local cache. Palantir could not open its database.",
-                "本地快取不可用：無法開啟 Palantir 資料庫。"));
+                "本機快取不可用：無法開啟 Palantir 資料庫。"));
             return;
         }
 
@@ -647,7 +648,7 @@ public sealed class ConfigWindow : Window
             "JSON file with a .orb extension, so you can open it and see exactly what you are " +
             "sending. Useful for periods of server downtime or in the case your chosen server " +
             "is shut down permanently.",
-            "可以將本地標記匯出為 .orb 檔案，與其他玩家共享或離線備份。檔案採用 JSON 格式，可以用文字編輯器檢視。"));
+            "可以將本機標記匯出成 .orb 檔案，與其他玩家分享或用於離線備份。檔案採用 JSON 格式，可以用文字編輯器開啟，確認實際分享的內容。伺服器停機，或你選用的伺服器永久關閉時特別有用。"));
 
         ImGui.TextWrapped(Text("Imported markers are never uploaded to a Palantir server.",
             "匯入的標記不會上傳到 Palantir 伺服器。"));
@@ -696,12 +697,12 @@ public sealed class ConfigWindow : Window
             "confirm them or you lower your integrity threshold. Tick this to show them straight away, as though you " +
             "had found them yourself.\n\n" +
             "Imported markers are never uploaded to a Palantir server either way.",
-            "匯入的標記預設只有一次確認，達到確認門檻才會顯示。勾選此項後，匯入的標記會像自己發現的一樣顯示。" +
-            "\n\n無論是否勾選，匯入的標記都不會上傳到伺服器。"));
+            "匯入的標記只有一次確認，因此會保持隱藏，直到其他玩家確認或你降低確認門檻。" +
+            "勾選此項可立即顯示，視同你自己找到的標記。\n\n無論是否勾選，匯入的標記都不會上傳到伺服器。"));
 
         var blocker = _dungeon.InDeepDungeon
             ? Text("Must not be already in a deep dungeon to import. Imported markers only load when you enter a floorset.",
-                "請離開深層迷宮後再匯入。進入新的樓層組時才會載入匯入的標記。")
+                "必須先離開深層迷宮才能匯入。匯入的標記只會在進入新的樓層組時載入。")
             : null;
 
         using (ImRaii.Disabled(_busy || blocker is not null))
@@ -725,7 +726,7 @@ public sealed class ConfigWindow : Window
         "Palace" => Text("Palace of the Dead", "死者宮殿"),
         "HeavenOnHigh" => Text("Heaven-on-High", "天之御柱"),
         "EurekaOrthos" => Text("Eureka Orthos", "正統優雷卡"),
-        "PilgrimsTraverse" => Text("Pilgrim's Traverse", "朝聖交錯路"),
+        "PilgrimsTraverse" => Text("Pilgrim's Traverse", "朝聖者之路"),
         _ => group,
     };
 
@@ -776,7 +777,7 @@ public sealed class ConfigWindow : Window
             if (export.Version != Storage.ExportVersion)
                 throw new InvalidOperationException(Format(
                     "That file is export v{0}; this plugin reads v{1}.",
-                    "檔案格式版本為 v{0}，當前外掛只支援 v{1}。", export.Version, Storage.ExportVersion));
+                    "檔案格式版本為 v{0}，目前外掛只支援 v{1}。", export.Version, Storage.ExportVersion));
 
             var markers = (export.Markers ?? [])
                 .Where(m => Territories.IsDeepDungeon(m.Territory)
@@ -789,7 +790,7 @@ public sealed class ConfigWindow : Window
             var (added, known) = await _storage.Import(markers, _trustImported);
 
             message = Format("{0} imported, {1} already known, {2} rejected.",
-                "已匯入 {0} 個，已有 {1} 個，已跳過 {2} 條無效或重複記錄。",
+                "已匯入 {0} 個，已有 {1} 個，已略過 {2} 筆無效或重複的紀錄。",
                 added, known, (export.Markers?.Length ?? 0) - markers.Length);
         }
         catch (Exception ex)

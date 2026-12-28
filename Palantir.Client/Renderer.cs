@@ -164,7 +164,7 @@ public sealed class Renderer(
 
             if (config.DrawDebugInfo)
             {
-                var suffix = marker.Local ? Localization.Text(" (L)", "（本地）") : "";
+                var suffix = marker.Local ? Localization.Text(" (L)", "（本機）") : "";
 
                 draw.AddText(
                     position + new Vector3(0, -1.4f, 0),

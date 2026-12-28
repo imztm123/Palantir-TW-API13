@@ -5,6 +5,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
+using static Palantir.Localization;
 using RoomFlags = FFXIVClientStructs.FFXIV.Client.Game.InstanceContent.InstanceContentDeepDungeon.RoomFlags;
 
 namespace Palantir.Windows;
@@ -38,7 +39,7 @@ public sealed class MinimapWindow : Window
     private IDisposable? _style;
 
     public MinimapWindow(Configuration config, DeepDungeon dungeon, ITextureProvider texture)
-        : base("Palantir Minimap##minimap", Borderless)
+        : base(Text("Palantir Minimap##minimap", "Palantir 小地圖##minimap"), Borderless)
     {
         _config = config;
         _dungeon = dungeon;

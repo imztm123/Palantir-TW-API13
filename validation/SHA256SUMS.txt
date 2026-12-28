@@ -1,1 +1,1 @@
-1ce93146c3a5cd62a736153bbfa145ca585da51b31ba8fd9e441385a6aa39dda  Palantir-TW-API13-v0.0.0.10.zip
+8e0c335f89215bd1429be0c22ca86b1a67c00bd0cc1d0d83a2d0e3ae353f907d  Palantir-TW-API13-v0.0.0.11.zip
