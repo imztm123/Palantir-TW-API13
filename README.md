@@ -60,9 +60,9 @@ dotnet build Palantir.Client/Palantir.csproj -c Release --no-restore -p:Platform
 ## 作者
 
 - 原作：kawaii
-- 繁中翻译与适配：**LeftEarbud**
+- 繁體中文介面與在地化：**LeftEarbud**
 
-插件 manifest 與褲鏈的作者欄為 `kawaii, LeftEarbud（繁中翻译与适配）`。
+插件 manifest 與褲鏈的作者欄為 `kawaii, LeftEarbud（繁體中文与在地化）`。
 
 ## 授權
 

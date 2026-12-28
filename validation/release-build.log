@@ -1,7 +1,7 @@
   Dalamud.NET.Sdk: root at C:\Users\Admin\Documents\deepseek-harness\default-workspace\palantir-tc-work\dalamud-api13-ref\/
   Dalamud.NET.Sdk: root at C:\Users\Admin\Documents\deepseek-harness\default-workspace\palantir-tc-work\dalamud-api13-ref\/
-  Palantir.Common -> C:\Users\Admin\Documents\deepseek-harness\default-workspace\Palantir-TW-API13\Palantir.Common\bin\x64\Release\net9.0\Palantir.Common.dll
   Pictomancy -> C:\Users\Admin\Documents\deepseek-harness\default-workspace\Palantir-TW-API13\third_party\Pictomancy\Pictomancy\bin\x64\Release\Pictomancy.dll
+  Palantir.Common -> C:\Users\Admin\Documents\deepseek-harness\default-workspace\Palantir-TW-API13\Palantir.Common\bin\x64\Release\net9.0\Palantir.Common.dll
   已成功创建包“C:\Users\Admin\Documents\deepseek-harness\default-workspace\Palantir-TW-API13\third_party\Pictomancy\Pictomancy\bin\x64\Release\Pictomancy.0.0.1.nupkg”。
   Palantir -> C:\Users\Admin\Documents\deepseek-harness\default-workspace\Palantir-TW-API13\Palantir.Client\bin\x64\Release\win-x64\Palantir.dll
 
@@ -9,4 +9,4 @@
     0 个警告
     0 个错误
 
-已用时间 00:00:03.66
+已用时间 00:00:03.12

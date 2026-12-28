@@ -1,12 +1,12 @@
 [
   {
-    "Author": "kawaii, LeftEarbud（繁中翻译与适配）",
+    "Author": "kawaii, LeftEarbud（繁體中文与在地化）",
     "Name": "Palantir",
     "InternalName": "Palantir",
     "IconUrl": "https://raw.githubusercontent.com/imztm123/Palantir-TW-API13/main/images/icon.png",
     "AssemblyVersion": "0.0.0.12",
     "TestingAssemblyVersion": null,
-    "Description": "Palantir 延續了 Liza Carvelli 的 PalacePal，透過玩家共享的資料標出已記錄的陷阱和埋藏的寶藏。還可顯示寶箱、傳送與再生設施、怪物警戒範圍和小地圖。怪物警戒提示參考了 Jukka 的 Necrolens。\n\n【台服 API 13 移植】由國服 0.0.0.10 回溯移植、LeftEarbud 翻譯與適配的台灣繁中實驗版，僅供台服／繁中 Dalamud API 13 使用。尚未在真實台服客戶端內實機驗證，請先備份設定。",
+    "Description": "Palantir 延續了 Liza Carvelli 的 PalacePal，透過玩家共享的資料標出已記錄的陷阱和埋藏的寶藏。還可顯示寶箱、傳送與再生設施、怪物警戒範圍和小地圖。怪物警戒提示參考了 Jukka 的 Necrolens。\n\n【台服 API 13 移植】由國服 0.0.0.10 回溯移植、LeftEarbud 繁體中文化與在地化的台灣繁中實驗版，僅供台服／繁中 Dalamud API 13 使用。尚未在真實台服客戶端內實機驗證，請先備份設定。",
     "Punchline": "深層迷宮的陷阱、寶藏和怪物警戒範圍提示。（台服繁中 API 13 實驗版）",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/imztm123/Palantir-TW-API13",
@@ -34,8 +34,8 @@
       "pilgrim's traverse",
       "necrolens"
     ],
-    "Changelog": "作者欄更新為 kawaii, LeftEarbud（繁中翻译与适配）。",
+    "Changelog": "新增繁體中文介面。",
     "AcceptsFeedback": true,
-    "LastUpdate": 1798463244
+    "LastUpdate": 1798463414
   }
 ]
