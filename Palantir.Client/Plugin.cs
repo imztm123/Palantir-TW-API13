@@ -39,7 +39,7 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin()
     {
         Localization.Initialize(ClientState.ClientLanguage);
-        PctService.Initialize(PluginInterface);
+        PictoService.Initialize(PluginInterface);
 
         _config = Configuration.Load(PluginInterface);
 
@@ -73,7 +73,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(Command, new CommandInfo((_, _) => _main.Toggle())
         {
-            HelpMessage = Localization.Text("Opens the Palantir window", "打开 Palantir 主窗口"),
+            HelpMessage = Localization.Text("Opens the Palantir window", "開啟 Palantir 主視窗"),
         });
 
         PluginInterface.UiBuilder.Draw += _windows.Draw;
@@ -98,6 +98,6 @@ public sealed class Plugin : IDalamudPlugin
                 DisposeBudget.TotalSeconds);
 
         _storage.Dispose();
-        PctService.Dispose();
+        PictoService.Dispose();
     }
 }

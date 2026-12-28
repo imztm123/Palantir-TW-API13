@@ -1,19 +1,49 @@
-# Palantir
+# Palantir｜台服／繁中 API 13 移植版
 
-Palantir 是《最终幻想 XIV》的深层迷宫插件。它显示本地缓存或共享服务器记录的陷阱与埋藏的宝藏，并提供宝箱、传送与再生设施、怪物警戒范围和楼层小地图提示。
+把本機安裝的 **國服 Palantir 0.0.0.10** 回頭移植到台服仍在使用的 **Dalamud API 13／.NET 9**。這是社群性質的相容性移植，不是上游官方發行版。
 
-支持死者宫殿、天之御柱、正统优雷卡和朝圣交错路。简体中文客户端自动使用中文界面，其他客户端使用英文。用 `/palantir` 打开主窗口，从「设置」调整标记、小地图、服务器和本地数据。
+> **狀態：Release 已建置，線上資料協定已實測；尚未在台服遊戲客戶端內實機載入。** 本機只有國服 XIVLauncherCN 與 API 15 外掛，不能拿它冒充台服的遊戲內驗證。請先備份設定，並在可承受外掛風險的環境測試。
 
-默认服务器仍为 `https://palantir.puni.sh`，可以离线使用本地缓存，也可以在「服务器」中添加兼容的自建实例。`.orb` 文件可用于备份或交换标记；导入的标记不会上传。
+原始碼與發行包：[github.com/imztm123/Palantir-TW-API13](https://github.com/imztm123/Palantir-TW-API13)；可下載的 `Palantir-TW-API13-v0.0.0.10.zip` 放在該倉庫的 Releases。
 
-文件选择框的系统控件由 Dalamud 提供，可能仍显示英文。
+## 來源
 
-使用 .NET SDK（支持 .NET 10）和 Dalamud API 15 构建：
+- 國服基底：[NiGuangOwO/Palantir](https://github.com/NiGuangOwO/Palantir) `b1557b5`（本機安裝的 `0.0.0.10`，以 API 15／.NET 10 建置）。
+- 共同上游：[PunishXIV/Palantir](https://github.com/PunishXIV/Palantir) `f2b2145`。
+- 台服 API 13 繪圖相依：[ffxiv-tc-port/Pictomancy](https://github.com/ffxiv-tc-port/Pictomancy) `tc-7.30`（原始碼放在 `third_party/Pictomancy`，版本字串仍為 `0.0.1`）。
+
+## 相容性與移植內容
+
+- `Dalamud.NET.Sdk/13.0.0`、`net9.0-windows7.0`、`win-x64`；成品 manifest 的 `DalamudApiLevel` 為 **13**。
+- .NET 套件降至 9.0.23：SignalR Client、EF Core／SQLite、ProtectedData。
+- API 13 的 `IClientState.TerritoryChanged` 是 `Action<ushort>`，調整領地變更處理。
+- API 13 的 `ImRaii` 沒有 `Header`，設定頁四個區段標題改用同語意的 `ImRaii.TreeNode`。
+- 繪圖改接台服 API 13 的 Pictomancy：`PctService` 改為 `PictoService`；DirectX／VFX 呼叫端依其實際 API 對接。
+- 只存在於 `#if DEBUG` 除錯視窗的 `GameObject.Visibility` 欄位在 API 13 用戶端結構中不存在，移除該除錯欄；不影響 Release 功能。
+- 遊戲內介面、錯誤訊息、檔案對話框與 manifest 改為台灣繁體中文；`ClientLanguage.ChineseTraditional` 會選用中文介面。
+- 保留 `InternalName = Palantir`、原設定格式、`/palantir` 指令、IPC、資料庫與 `.orb` 匯入匯出。不要和同一個 Dalamud 設定檔中的其他 Palantir 建置混裝。
+
+## 網路與資料
+
+- 預設伺服器：`https://palantir.puni.sh`，目前公開協定 **v2**；帳號是匿名 GUID，JWT 由 `/auth` 發給。
+- 2026-12-28 以移植採用的 SignalR Client 9.0.23 實測：`/metadata` 正常、`/auth` 回 HTTP 200、SignalR 協商與連線成功、可呼叫 `GetPresence` 和 `Subscribe`。
+- 對 `Palantir.Common.Territories` 的全部 50 個領地逐一訂閱，**50/50 有資料，共 25,035 筆**；回傳欄位皆在合法範圍。完整數字見 `validation/live-probe-results.json`。
+- 地圖標記本身由伺服器提供；寶箱、設施、怪物警戒與小地圖則由台服遊戲內資料與 API 13 用戶端結構在本機繪製。編譯通過不等於已驗證所有遊戲版本的記憶體位移與 VFX 特徵碼。
+
+## 建置
+
+需要 .NET 9 SDK，以及台服 API 13 的 Dalamud 參考組件目錄。本次使用 `ffxiv-tc-port/Dalamud` 的 `dalamud-pin-v13.0.0.17` 發行資產 `dalamud-api13-net9.zip`，`DALAMUD_HOME` 指向解壓後含 `Dalamud.dll` 的目錄。
 
 ```powershell
-dotnet build Palantir.slnx -c Release -p:Platform=x64
+$env:DALAMUD_HOME = 'D:\path\to\dalamud-api13-ref\'
+dotnet restore Palantir.Client/Palantir.csproj --force-evaluate
+dotnet build Palantir.Client/Palantir.csproj -c Release --no-restore -p:Platform=x64
 ```
 
-构建默认使用本机的 XIVLauncherCN 开发 SDK（如已安装）。也可以把 `DALAMUD_HOME` 指向其他 Dalamud SDK 目录。插件文件及构建生成的 `latest.zip` 位于 [Palantir.Client/bin/x64/Release](Palantir.Client/bin/x64/Release)。
+建置產物在 `Palantir.Client/bin/x64/Release/win-x64/Palantir/latest.zip`；頂層的 DLL 與 manifest 是打包輸入，真正可交付的是 `latest.zip`。
 
-Palantir continues [PalacePal](https://github.com/PunishXIV/PalacePal) by Liza Carvelli and uses ideas from Necrolens by Jukka. It remains compatible with the upstream Palantir server and existing marker files.
+## 授權
+
+Palantir 本體維持 BSD-3-Clause；`third_party/Pictomancy` 為 AGPL-3.0-or-later，附有原授權檔。原始版權與作者資訊保留在來源與 manifest。
+
+Palantir continues [PalacePal](https://github.com/PunishXIV/PalacePal) by Liza Carvelli and uses ideas from Necrolens by Jukka.

@@ -111,7 +111,7 @@ public sealed partial class DeepDungeon
 #if DEBUG
     public readonly record struct NearbyObject(
         uint BaseId, ObjectKind Kind, string Name, float Distance,
-        bool HasModel, byte Targetable, byte EventState, byte Visibility, ulong RenderFlags);
+        bool HasModel, byte Targetable, byte EventState, ulong RenderFlags);
     
     public unsafe IEnumerable<NearbyObject> NearbyObjects()
     {
@@ -129,7 +129,6 @@ public sealed partial class DeepDungeon
                     game->DrawObject != null,
                     (byte)game->TargetableStatus,
                     game->EventState,
-                    game->Visibility,
                     (ulong)game->RenderFlags);
             })
             .Where(o => o.Distance < 50f)
@@ -216,7 +215,7 @@ public sealed partial class DeepDungeon
     }
 
     private static Landmarks ReadLandmark(IGameObject obj, LandmarkKind kind) =>
-        new(obj.Position, kind, Localization.IsSimplifiedChinese ? obj.Name.TextValue : null);
+        new(obj.Position, kind, Localization.IsChinese ? obj.Name.TextValue : null);
 
     private static CofferKind? CofferAt(IGameObject obj, uint baseId) => baseId switch
     {

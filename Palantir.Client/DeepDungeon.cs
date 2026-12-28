@@ -152,7 +152,7 @@ public sealed partial class DeepDungeon(
         _gate.Dispose();
     }
 
-    private void OnTerritoryChanged(uint territory) => Detach(TransitionAsync((ushort)territory));
+    private void OnTerritoryChanged(ushort territory) => Detach(TransitionAsync(territory));
 
     private async Task TransitionAsync(ushort territory)
     {

@@ -1,0 +1,512 @@
+{
+  "CheckedAtUtc": "2026-12-28T12:03:47.6786549Z",
+  "Metadata": "Puni.sh Official Palantir Instance",
+  "Protocol": 2,
+  "SignalRState": "Connected",
+  "Online": 465,
+  "InDungeon": 89,
+  "TerritoriesWithMarkers": 50,
+  "Territories": [
+    {
+      "Territory": 561,
+      "Total": 396,
+      "Traps": 203,
+      "Hoards": 193,
+      "TrapThreshold": 172,
+      "HoardThreshold": 173,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 562,
+      "Total": 410,
+      "Traps": 206,
+      "Hoards": 204,
+      "TrapThreshold": 164,
+      "HoardThreshold": 175,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 563,
+      "Total": 473,
+      "Traps": 242,
+      "Hoards": 231,
+      "TrapThreshold": 191,
+      "HoardThreshold": 198,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 564,
+      "Total": 642,
+      "Traps": 337,
+      "Hoards": 305,
+      "TrapThreshold": 252,
+      "HoardThreshold": 260,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 565,
+      "Total": 638,
+      "Traps": 325,
+      "Hoards": 313,
+      "TrapThreshold": 248,
+      "HoardThreshold": 267,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 593,
+      "Total": 618,
+      "Traps": 314,
+      "Hoards": 304,
+      "TrapThreshold": 239,
+      "HoardThreshold": 270,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 594,
+      "Total": 580,
+      "Traps": 295,
+      "Hoards": 285,
+      "TrapThreshold": 227,
+      "HoardThreshold": 242,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 595,
+      "Total": 579,
+      "Traps": 293,
+      "Hoards": 286,
+      "TrapThreshold": 221,
+      "HoardThreshold": 243,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 596,
+      "Total": 501,
+      "Traps": 260,
+      "Hoards": 241,
+      "TrapThreshold": 196,
+      "HoardThreshold": 206,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 597,
+      "Total": 490,
+      "Traps": 247,
+      "Hoards": 243,
+      "TrapThreshold": 196,
+      "HoardThreshold": 205,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 598,
+      "Total": 486,
+      "Traps": 251,
+      "Hoards": 235,
+      "TrapThreshold": 192,
+      "HoardThreshold": 203,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 599,
+      "Total": 550,
+      "Traps": 285,
+      "Hoards": 265,
+      "TrapThreshold": 216,
+      "HoardThreshold": 220,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 600,
+      "Total": 546,
+      "Traps": 275,
+      "Hoards": 271,
+      "TrapThreshold": 216,
+      "HoardThreshold": 231,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 601,
+      "Total": 452,
+      "Traps": 224,
+      "Hoards": 228,
+      "TrapThreshold": 167,
+      "HoardThreshold": 193,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 602,
+      "Total": 455,
+      "Traps": 249,
+      "Hoards": 206,
+      "TrapThreshold": 194,
+      "HoardThreshold": 174,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 603,
+      "Total": 450,
+      "Traps": 233,
+      "Hoards": 217,
+      "TrapThreshold": 183,
+      "HoardThreshold": 180,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 604,
+      "Total": 390,
+      "Traps": 199,
+      "Hoards": 191,
+      "TrapThreshold": 150,
+      "HoardThreshold": 170,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 605,
+      "Total": 405,
+      "Traps": 215,
+      "Hoards": 190,
+      "TrapThreshold": 169,
+      "HoardThreshold": 159,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 606,
+      "Total": 366,
+      "Traps": 199,
+      "Hoards": 167,
+      "TrapThreshold": 153,
+      "HoardThreshold": 128,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 607,
+      "Total": 383,
+      "Traps": 216,
+      "Hoards": 167,
+      "TrapThreshold": 170,
+      "HoardThreshold": 134,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 770,
+      "Total": 666,
+      "Traps": 364,
+      "Hoards": 302,
+      "TrapThreshold": 247,
+      "HoardThreshold": 239,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 771,
+      "Total": 747,
+      "Traps": 381,
+      "Hoards": 366,
+      "TrapThreshold": 264,
+      "HoardThreshold": 328,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 772,
+      "Total": 871,
+      "Traps": 458,
+      "Hoards": 413,
+      "TrapThreshold": 342,
+      "HoardThreshold": 361,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 782,
+      "Total": 783,
+      "Traps": 412,
+      "Hoards": 371,
+      "TrapThreshold": 313,
+      "HoardThreshold": 307,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 773,
+      "Total": 556,
+      "Traps": 300,
+      "Hoards": 256,
+      "TrapThreshold": 240,
+      "HoardThreshold": 216,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 783,
+      "Total": 518,
+      "Traps": 287,
+      "Hoards": 231,
+      "TrapThreshold": 237,
+      "HoardThreshold": 200,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 774,
+      "Total": 483,
+      "Traps": 264,
+      "Hoards": 219,
+      "TrapThreshold": 207,
+      "HoardThreshold": 185,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 784,
+      "Total": 522,
+      "Traps": 291,
+      "Hoards": 231,
+      "TrapThreshold": 223,
+      "HoardThreshold": 174,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 775,
+      "Total": 483,
+      "Traps": 271,
+      "Hoards": 212,
+      "TrapThreshold": 211,
+      "HoardThreshold": 157,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 785,
+      "Total": 509,
+      "Traps": 300,
+      "Hoards": 209,
+      "TrapThreshold": 237,
+      "HoardThreshold": 173,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1099,
+      "Total": 376,
+      "Traps": 190,
+      "Hoards": 186,
+      "TrapThreshold": 148,
+      "HoardThreshold": 147,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1100,
+      "Total": 354,
+      "Traps": 185,
+      "Hoards": 169,
+      "TrapThreshold": 141,
+      "HoardThreshold": 139,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1101,
+      "Total": 433,
+      "Traps": 217,
+      "Hoards": 216,
+      "TrapThreshold": 169,
+      "HoardThreshold": 199,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1102,
+      "Total": 364,
+      "Traps": 186,
+      "Hoards": 178,
+      "TrapThreshold": 147,
+      "HoardThreshold": 160,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1103,
+      "Total": 352,
+      "Traps": 180,
+      "Hoards": 172,
+      "TrapThreshold": 146,
+      "HoardThreshold": 159,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1104,
+      "Total": 347,
+      "Traps": 179,
+      "Hoards": 168,
+      "TrapThreshold": 141,
+      "HoardThreshold": 147,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1105,
+      "Total": 338,
+      "Traps": 174,
+      "Hoards": 164,
+      "TrapThreshold": 138,
+      "HoardThreshold": 146,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1106,
+      "Total": 355,
+      "Traps": 185,
+      "Hoards": 170,
+      "TrapThreshold": 147,
+      "HoardThreshold": 144,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1107,
+      "Total": 687,
+      "Traps": 341,
+      "Hoards": 346,
+      "TrapThreshold": 220,
+      "HoardThreshold": 278,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1108,
+      "Total": 740,
+      "Traps": 391,
+      "Hoards": 349,
+      "TrapThreshold": 263,
+      "HoardThreshold": 283,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1281,
+      "Total": 508,
+      "Traps": 256,
+      "Hoards": 252,
+      "TrapThreshold": 207,
+      "HoardThreshold": 225,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1282,
+      "Total": 426,
+      "Traps": 213,
+      "Hoards": 213,
+      "TrapThreshold": 175,
+      "HoardThreshold": 191,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1283,
+      "Total": 508,
+      "Traps": 247,
+      "Hoards": 261,
+      "TrapThreshold": 205,
+      "HoardThreshold": 246,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1284,
+      "Total": 466,
+      "Traps": 227,
+      "Hoards": 239,
+      "TrapThreshold": 179,
+      "HoardThreshold": 210,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1285,
+      "Total": 470,
+      "Traps": 239,
+      "Hoards": 231,
+      "TrapThreshold": 196,
+      "HoardThreshold": 210,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1286,
+      "Total": 469,
+      "Traps": 240,
+      "Hoards": 229,
+      "TrapThreshold": 189,
+      "HoardThreshold": 204,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1287,
+      "Total": 469,
+      "Traps": 241,
+      "Hoards": 228,
+      "TrapThreshold": 188,
+      "HoardThreshold": 207,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1288,
+      "Total": 470,
+      "Traps": 235,
+      "Hoards": 235,
+      "TrapThreshold": 182,
+      "HoardThreshold": 208,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1289,
+      "Total": 493,
+      "Traps": 247,
+      "Hoards": 246,
+      "TrapThreshold": 197,
+      "HoardThreshold": 207,
+      "Invalid": 0,
+      "Error": null
+    },
+    {
+      "Territory": 1290,
+      "Total": 462,
+      "Traps": 243,
+      "Hoards": 219,
+      "TrapThreshold": 202,
+      "HoardThreshold": 197,
+      "Invalid": 0,
+      "Error": null
+    }
+  ],
+  "PushedMarkersDuringProbe": 2
+}

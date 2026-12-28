@@ -31,15 +31,15 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
     public async Task<ServerMetadata> MetadataAsync(string server, CancellationToken ct = default)
     {
         var metadata = await _http.GetFromJsonAsync<ServerMetadata>($"{Root(server)}/metadata", Json, ct)
-                       ?? throw new InvalidOperationException(Text("Server returned no metadata.", "服务器未返回元数据。"));
+                       ?? throw new InvalidOperationException(Text("Server returned no metadata.", "伺服器未返回中繼資料。"));
 
         if (metadata.ProtocolVersion != Protocol.Version)
             throw new InvalidOperationException(Format(
                 "Server uses protocol v{0}; this plugin uses v{1}. {2}",
-                "服务器使用协议 v{0}，当前插件使用 v{1}。{2}", metadata.ProtocolVersion, Protocol.Version,
+                "伺服器使用協議 v{0}，當前外掛使用 v{1}。{2}", metadata.ProtocolVersion, Protocol.Version,
                 metadata.ProtocolVersion > Protocol.Version
-                    ? Text("Update Palantir.", "请更新 Palantir。")
-                    : Text("The server needs updating.", "请更新服务器端。")));
+                    ? Text("Update Palantir.", "請更新 Palantir。")
+                    : Text("The server needs updating.", "請更新伺服器端。")));
 
         return metadata;
     }
@@ -113,7 +113,7 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
 
     private HubConnection Ready() => _hub is { State: HubConnectionState.Connected } hub
         ? hub
-        : throw new InvalidOperationException(Text("Not connected to a Palantir server.", "尚未连接到 Palantir 服务器。"));
+        : throw new InvalidOperationException(Text("Not connected to a Palantir server.", "尚未連線到 Palantir 伺服器。"));
 
     private HubConnection Build(string server)
     {
@@ -214,11 +214,11 @@ public sealed class Network(Configuration config, IPluginLog log) : IAsyncDispos
 
         if (!response.IsSuccessStatusCode)
             throw new InvalidOperationException(Format(
-                "Authentication failed ({0}): {1}", "服务器认证失败（{0}）：{1}", (int)response.StatusCode,
+                "Authentication failed ({0}): {1}", "伺服器認證失敗（{0}）：{1}", (int)response.StatusCode,
                 Detail(await response.Content.ReadAsStringAsync()) ?? response.ReasonPhrase));
 
         var auth = await response.Content.ReadFromJsonAsync<AuthResponse>(Json)
-                   ?? throw new InvalidOperationException(Text("Authentication returned no token.", "服务器认证未返回令牌。"));
+                   ?? throw new InvalidOperationException(Text("Authentication returned no token.", "伺服器認證未返回令牌。"));
 
         config.SetAccount(_server, auth.AccountId);
         _token = auth.Token;

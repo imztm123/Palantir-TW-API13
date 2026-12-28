@@ -1,0 +1,56 @@
+metadata: protocol=2 name=Puni.sh Official Palantir Instance
+auth: HTTP 200
+auth: anonymous token received (length 279), account hidden
+signalr: state=Connected transport=negotiated
+presence: online=461 inDungeon=87
+territory 561: total=396 trap=203 hoard=193 traps>=4=172 hoards>=2=173 invalid=0
+territory 562: total=410 trap=206 hoard=204 traps>=4=164 hoards>=2=175 invalid=0
+territory 563: total=473 trap=242 hoard=231 traps>=4=191 hoards>=2=198 invalid=0
+territory 564: total=642 trap=337 hoard=305 traps>=4=252 hoards>=2=260 invalid=0
+territory 565: total=638 trap=325 hoard=313 traps>=4=248 hoards>=2=267 invalid=0
+territory 593: total=618 trap=314 hoard=304 traps>=4=239 hoards>=2=270 invalid=0
+territory 594: total=580 trap=295 hoard=285 traps>=4=227 hoards>=2=242 invalid=0
+territory 595: total=579 trap=293 hoard=286 traps>=4=221 hoards>=2=243 invalid=0
+territory 596: total=501 trap=260 hoard=241 traps>=4=196 hoards>=2=206 invalid=0
+territory 597: total=490 trap=247 hoard=243 traps>=4=196 hoards>=2=205 invalid=0
+territory 598: total=486 trap=251 hoard=235 traps>=4=192 hoards>=2=203 invalid=0
+territory 599: total=550 trap=285 hoard=265 traps>=4=216 hoards>=2=220 invalid=0
+territory 600: total=546 trap=275 hoard=271 traps>=4=216 hoards>=2=231 invalid=0
+territory 601: total=452 trap=224 hoard=228 traps>=4=167 hoards>=2=193 invalid=0
+territory 602: total=455 trap=249 hoard=206 traps>=4=194 hoards>=2=174 invalid=0
+territory 603: total=450 trap=233 hoard=217 traps>=4=183 hoards>=2=180 invalid=0
+territory 604: total=390 trap=199 hoard=191 traps>=4=150 hoards>=2=170 invalid=0
+territory 605: total=405 trap=215 hoard=190 traps>=4=169 hoards>=2=159 invalid=0
+territory 606: total=366 trap=199 hoard=167 traps>=4=153 hoards>=2=128 invalid=0
+territory 607: total=383 trap=216 hoard=167 traps>=4=170 hoards>=2=134 invalid=0
+territory 770: total=666 trap=364 hoard=302 traps>=4=247 hoards>=2=239 invalid=0
+territory 771: total=747 trap=381 hoard=366 traps>=4=264 hoards>=2=328 invalid=0
+territory 772: total=871 trap=458 hoard=413 traps>=4=342 hoards>=2=361 invalid=0
+territory 782: total=783 trap=412 hoard=371 traps>=4=313 hoards>=2=307 invalid=0
+territory 773: total=556 trap=300 hoard=256 traps>=4=240 hoards>=2=216 invalid=0
+territory 783: total=518 trap=287 hoard=231 traps>=4=237 hoards>=2=200 invalid=0
+territory 774: total=483 trap=264 hoard=219 traps>=4=207 hoards>=2=185 invalid=0
+territory 784: total=522 trap=291 hoard=231 traps>=4=223 hoards>=2=174 invalid=0
+territory 775: total=483 trap=271 hoard=212 traps>=4=211 hoards>=2=157 invalid=0
+territory 785: total=509 trap=300 hoard=209 traps>=4=237 hoards>=2=173 invalid=0
+territory 1099: total=376 trap=190 hoard=186 traps>=4=148 hoards>=2=147 invalid=0
+territory 1100: total=354 trap=185 hoard=169 traps>=4=141 hoards>=2=139 invalid=0
+territory 1101: total=433 trap=217 hoard=216 traps>=4=169 hoards>=2=199 invalid=0
+territory 1102: total=364 trap=186 hoard=178 traps>=4=147 hoards>=2=160 invalid=0
+territory 1103: total=352 trap=180 hoard=172 traps>=4=146 hoards>=2=159 invalid=0
+territory 1104: total=347 trap=179 hoard=168 traps>=4=141 hoards>=2=147 invalid=0
+territory 1105: total=338 trap=174 hoard=164 traps>=4=138 hoards>=2=146 invalid=0
+territory 1106: total=355 trap=185 hoard=170 traps>=4=147 hoards>=2=144 invalid=0
+territory 1107: total=687 trap=341 hoard=346 traps>=4=220 hoards>=2=278 invalid=0
+territory 1108: total=740 trap=391 hoard=349 traps>=4=263 hoards>=2=283 invalid=0
+territory 1281: total=508 trap=256 hoard=252 traps>=4=207 hoards>=2=225 invalid=0
+territory 1282: total=426 trap=213 hoard=213 traps>=4=175 hoards>=2=191 invalid=0
+territory 1283: total=508 trap=247 hoard=261 traps>=4=205 hoards>=2=246 invalid=0
+territory 1284: total=466 trap=227 hoard=239 traps>=4=179 hoards>=2=210 invalid=0
+territory 1285: total=470 trap=239 hoard=231 traps>=4=196 hoards>=2=210 invalid=0
+territory 1286: total=469 trap=240 hoard=229 traps>=4=189 hoards>=2=204 invalid=0
+territory 1287: total=469 trap=241 hoard=228 traps>=4=188 hoards>=2=207 invalid=0
+territory 1288: total=470 trap=235 hoard=235 traps>=4=182 hoards>=2=208 invalid=0
+territory 1289: total=493 trap=247 hoard=246 traps>=4=197 hoards>=2=207 invalid=0
+territory 1290: total=462 trap=243 hoard=219 traps>=4=202 hoards>=2=197 invalid=0
+SUMMARY: territories=50 withMarkers=50 markers=25035 errors=0
