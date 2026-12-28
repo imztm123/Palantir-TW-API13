@@ -38,7 +38,6 @@ public sealed class Plugin : IDalamudPlugin
 
     public Plugin()
     {
-        Localization.Initialize(ClientState.ClientLanguage);
         PictoService.Initialize(PluginInterface);
 
         _config = Configuration.Load(PluginInterface);

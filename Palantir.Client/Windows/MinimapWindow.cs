@@ -138,16 +138,16 @@ public sealed class MinimapWindow : Window
                 Centred(draw, navi, middle, 40 * k, new(0.4848f, 0.4571f), new(0.7272f, 0.6657f));
 
             var poi = cell + new Vector2(17.5f, 27.5f) * k;
-            if (flags.HasFlag(RoomFlags.Passage))
-                Image(draw, passage, poi, 20 * k);
-            if (flags.HasFlag(RoomFlags.Return))
-                Image(draw, @return, poi, 20 * k);
-            if (((ushort)flags & Votive) != 0)
-                Image(draw, Icon(GameIcon.Votive), poi, 20 * k);
+            if (flags.HasFlag(RoomFlags.Passage) && passage is { } passageIcon)
+                Image(draw, passageIcon, poi, 20 * k);
+            if (flags.HasFlag(RoomFlags.Return) && @return is { } returnIcon)
+                Image(draw, returnIcon, poi, 20 * k);
+            if (((ushort)flags & Votive) != 0 && Icon(GameIcon.Votive) is { } votiveIcon)
+                Image(draw, votiveIcon, poi, 20 * k);
 
             for (var c = 0; c < Chests.Length; c++)
-                if ((map.Chests[i] & (1 << c)) != 0)
-                    Image(draw, Icon(Chests[c]), cell + new Vector2(1.25f + 11.25f * c, 1.25f) * k, 30 * k);
+                if ((map.Chests[i] & (1 << c)) != 0 && Icon(Chests[c]) is { } chestIcon)
+                    Image(draw, chestIcon, cell + new Vector2(1.25f + 11.25f * c, 1.25f) * k, 30 * k);
 
             if (_config.Minimap.Party)
                 DrawParty(draw, map.Party, i, cell, room);
@@ -159,7 +159,10 @@ public sealed class MinimapWindow : Window
         ImGui.Dummy(size);
     }
 
-    private ImTextureID Icon(uint id) => _texture.GetFromGameIcon(new GameIconLookup(id)).GetWrapOrEmpty().Handle;
+    private ImTextureID? Icon(uint id) =>
+        _texture.TryGetFromGameIcon(new GameIconLookup(id), out var texture)
+            ? texture.GetWrapOrEmpty().Handle
+            : null;
 
     private static void Image(ImDrawListPtr draw, ImTextureID texture, Vector2 at, float size) =>
         draw.AddImage(texture, at, at + new Vector2(size), Vector2.Zero, Vector2.One, White);

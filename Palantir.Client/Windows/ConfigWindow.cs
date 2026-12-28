@@ -458,8 +458,13 @@ public sealed class ConfigWindow : Window
         if (icon is { } id)
         {
             var size = ImGui.GetFrameHeight();
-            ImGui.Image(_texture.GetFromGameIcon(new GameIconLookup(id)).GetWrapOrEmpty().Handle, new Vector2(size));
-            ImGui.SameLine();
+            // Votive candles are from a later deep dungeon and have no icon in the TW 7.30 client.
+            // TryGetFromGameIcon returns false instead of throwing IconNotFoundException.
+            if (_texture.TryGetFromGameIcon(new GameIconLookup(id), out var texture))
+            {
+                ImGui.Image(texture.GetWrapOrEmpty().Handle, new Vector2(size));
+                ImGui.SameLine();
+            }
         }
 
         ImGui.TextUnformatted(label);

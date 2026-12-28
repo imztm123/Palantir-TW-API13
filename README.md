@@ -4,7 +4,7 @@
 
 > **狀態：Release 已建置，線上資料協定已實測；尚未在台服遊戲客戶端內實機載入。** 本機只有國服 XIVLauncherCN 與 API 15 外掛，不能拿它冒充台服的遊戲內驗證。請先備份設定，並在可承受外掛風險的環境測試。
 
-原始碼與發行包：[github.com/imztm123/Palantir-TW-API13](https://github.com/imztm123/Palantir-TW-API13)；可下載的 `Palantir-TW-API13-v0.0.0.12.zip` 放在該倉庫的 Releases。
+原始碼與發行包：[github.com/imztm123/Palantir-TW-API13](https://github.com/imztm123/Palantir-TW-API13)；可下載的 `Palantir-TW-API13-v0.0.0.13.zip` 放在該倉庫的 Releases。
 
 ## 衛月匯入：褲鏈（自訂插件倉庫）
 
@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/imztm123/Palantir-TW-API13/main/repo.json
 3. 按 `+`，貼上上面的褲鏈，勾選啟用並儲存。
 4. 輸入 `/xlplugins` 開啟插件安裝器，在可用插件搜尋 **Palantir** 並安裝。
 
-這個倉庫只收錄台服繁中 **API 13** 的 `0.0.0.12` 實驗版；褲鏈由本倉庫根目錄的 [`repo.json`](repo.json) 提供，下載地址指向本倉庫的 Release。國服或國際服的 API 15 衛月會判定版本不相容，請勿把這個套件放進 API 15 的 Dalamud；同一個設定檔也不要和其他來源的 Palantir 混裝。若曾手動放過舊版，建議先移除舊目錄再從安裝器安裝；已透過本褲鏈安裝舊版的人可直接從安裝器更新到 `0.0.0.12`。
+這個倉庫只收錄台服繁中 **API 13** 的 `0.0.0.13` 實驗版；褲鏈由本倉庫根目錄的 [`repo.json`](repo.json) 提供，下載地址指向本倉庫的 Release。國服或國際服的 API 15 衛月會判定版本不相容，請勿把這個套件放進 API 15 的 Dalamud；同一個設定檔也不要和其他來源的 Palantir 混裝。若曾手動放過舊版，建議先移除舊目錄再從安裝器安裝；已透過本褲鏈安裝舊版的人可直接從安裝器更新到 `0.0.0.13`。
 
 ## 來源
 
@@ -35,7 +35,8 @@ https://raw.githubusercontent.com/imztm123/Palantir-TW-API13/main/repo.json
 - API 13 的 `ImRaii` 沒有 `Header`，設定頁四個區段標題改用同語意的 `ImRaii.TreeNode`。
 - 繪圖改接台服 API 13 的 Pictomancy：`PctService` 改為 `PictoService`；DirectX／VFX 呼叫端依其實際 API 對接。
 - 只存在於 `#if DEBUG` 除錯視窗的 `GameObject.Visibility` 欄位在 API 13 用戶端結構中不存在，移除該除錯欄；不影響 Release 功能。
-- **台灣繁中在地化：** 玩家可見的選單、設定頁、表頭、工具提示、錯誤訊息、匯出／匯入對話框、小地圖視窗、繪圖模式與陷阱／寶箱／地標名稱均已提供台灣繁體中文；`ClientLanguage.ChineseTraditional` 會選用中文介面。診斷用的開發者日誌保留英文，方便與上游對照。
+- **台灣繁中在地化：** 玩家可見的選單、設定頁、表頭、工具提示、錯誤訊息、匯出／匯入對話框、小地圖視窗、繪圖模式與陷阱／寶箱／地標名稱均已提供台灣繁體中文。台服 `tc-7.30` 的 `ClientLanguage` 有自己的 `TraditionalChinese` 值，因此這個台服專用建置固定顯示繁中，不依賴語言探測。診斷用的開發者日誌保留英文，方便與上游對照。
+- **台服缺少後期內容圖示的防護：** 朝聖者之路的光耀燭台圖示（ID `63988`）不在台服 7.30 的圖示表中。地標設定與小地圖改用 `TryGetFromGameIcon`，缺圖示時只略過裝飾圖示，不再拋出 `IconNotFoundException` 並讓設定視窗失效。
 - 保留 `InternalName = Palantir`、原設定格式、`/palantir` 指令、IPC、資料庫與 `.orb` 匯入匯出。不要和同一個 Dalamud 設定檔中的其他 Palantir 建置混裝。
 
 ## 網路與資料

@@ -1,13 +1,10 @@
-using Dalamud.Game;
-
 namespace Palantir;
 
 internal static class Localization
 {
-    internal static bool IsChinese { get; private set; }
-
-    internal static void Initialize(ClientLanguage language) =>
-        IsChinese = language is ClientLanguage.ChineseSimplified or ClientLanguage.ChineseTraditional;
+    // This build targets the Taiwan client only. tc-7.30 reports its own TraditionalChinese
+    // enum member, so showing the translations must not depend on language detection.
+    internal static bool IsChinese => true;
 
     internal static string Text(string english, string chinese) =>
         IsChinese ? chinese : english;
