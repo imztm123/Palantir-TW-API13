@@ -6,6 +6,21 @@
 
 原始碼與發行包：[github.com/imztm123/Palantir-TW-API13](https://github.com/imztm123/Palantir-TW-API13)；可下載的 `Palantir-TW-API13-v0.0.0.10.zip` 放在該倉庫的 Releases。
 
+## 衛月匯入：褲鏈（自訂插件倉庫）
+
+複製下面這條褲鏈：
+
+```text
+https://raw.githubusercontent.com/imztm123/Palantir-TW-API13/main/repo.json
+```
+
+1. 遊戲內輸入 `/xlsettings` 開啟衛月（Dalamud）設定。
+2. 切到「實驗性功能」（Experimental）→「自訂插件倉庫」（Custom Plugin Repositories）。
+3. 按 `+`，貼上上面的褲鏈，勾選啟用並儲存。
+4. 輸入 `/xlplugins` 開啟插件安裝器，在可用插件搜尋 **Palantir** 並安裝。
+
+這個倉庫只收錄台服繁中 **API 13** 的 `0.0.0.10` 實驗版；褲鏈由本倉庫根目錄的 [`repo.json`](repo.json) 提供，下載地址指向本倉庫的 Release。國服或國際服的 API 15 衛月會判定版本不相容，請勿把這個套件放進 API 15 的 Dalamud；同一個設定檔也不要和其他來源的 Palantir 混裝。若先前手動放過同版本，建議先移除舊目錄再從安裝器安裝。
+
 ## 來源
 
 - 國服基底：[NiGuangOwO/Palantir](https://github.com/NiGuangOwO/Palantir) `b1557b5`（本機安裝的 `0.0.0.10`，以 API 15／.NET 10 建置）。
